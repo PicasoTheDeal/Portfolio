@@ -295,11 +295,7 @@ html.js .rv.in{opacity:1;transform:none}
 .foot button{color:var(--dim);border-bottom:1px solid var(--line-hi)}
 
 @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}}
-.modal[hidden],.lightbox[hidden]{display:none}
-.modal{position:fixed;inset:0;z-index:185;display:grid;place-items:center;background:rgba(5,6,5,.82)}
-.modal .panel{width:min(480px,92vw);animation:pop .3s var(--ease)}
-.flag-content{padding:22px 24px 26px;font:400 13px/1.7 var(--f-m);color:var(--dim);white-space:pre-wrap}
-.flag-tag{color:var(--red);border-bottom:1px dashed var(--red)}
+.lightbox[hidden]{display:none}
 .lightbox{position:fixed;inset:0;z-index:190;display:grid;place-items:center;background:rgba(5,6,5,.95)}
 .lightbox img{max-width:min(88vw,720px);max-height:84vh;border-radius:12px;box-shadow:0 30px 100px rgba(0,0,0,.8),0 0 0 1px var(--line-hi);animation:pop .4s var(--ease)}
 .lb-close{position:absolute;top:22px;right:22px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-hi);font-size:18px}
@@ -402,7 +398,7 @@ html.light .note,html.light .scope-face,html.light .panel,html.light .lightbox,h
     <div class="pin-stage" id="pin-stage">
       <canvas id="pins" aria-hidden="true"></canvas>
       <h1 class="sr">Tetstack — Kirubel, cybersecurity researcher and software engineer</h1>
-      <div class="pin-top"><span class="tag">01 · PINSCREEN</span><span>a dossier by <b>kirubel</b> · addis ababa · 2026</span></div>
+      <div class="pin-top"><span>a dossier by <b>kirubel</b> addis ababa 2026</span></div>
       <div class="pin-roles">
         <span>Cybersecurity Researcher</span><span>Systems Engineer</span><span>Software Developer</span><span>Digital Designer</span>
       </div>
@@ -410,7 +406,7 @@ html.light .note,html.light .scope-face,html.light .panel,html.light .lightbox,h
     </div>
     <div class="about wrap">
       <div class="about-l">
-        <span class="eyebrow rv">About · the imprint</span>
+        <span class="eyebrow rv">About the imprint</span>
         <h2 class="h2 rv">Sup, I'm Kirubel. <em>I break things to learn them.</em></h2>
         <p class="lede rv">I am a security researcher and a software engineer. I like researching about whatever I find interesting. So just look around and see what I do.</p>
         <div class="loc rv">Addis Ababa, Ethiopia — open to remote</div>
@@ -433,9 +429,8 @@ html.light .note,html.light .scope-face,html.light .panel,html.light .lightbox,h
   <section class="sec" id="shell" data-sec="02 SHELL" data-tool="PROBE">
     <div class="wrap">
       <div class="sec-head">
-        <span class="tag">02 · OSCILLOSCOPE</span>
-        <h2 class="h2 rv">A real kernel, <em>in your tab.</em></h2>
-        <p class="lede rv">i386 Linux booted by v86 inside the browser, on a phosphor scope. Click into it and type. Everything you break stays in RAM. Twist the knobs.</p>
+        <h2 class="h2 rv">Just a kernel<em>(linux kernel)</em></h2>
+        <p class="lede rv">It's here because I wanted to and I was bored.</p>
       </div>
       <div class="scope rv">
         <div class="scope-face">
@@ -447,16 +442,15 @@ html.light .note,html.light .scope-face,html.light .panel,html.light .lightbox,h
           </div>
         </div>
         <div class="scope-panel">
-          <div class="scope-brand"><span class="chrome-t">TS-0F2</span><small>PHOSPHOR SCOPE · CH1 / CH2</small></div>
+          <div class="scope-brand"><span class="chrome-t">TS-0F2</span><small>PHOSPHOR SCOPE CH1 / CH2</small></div>
           <div class="knobs">
-            <div class="knob-w"><div class="knob" data-knob="a" data-min="1" data-max="7" data-val="3" tabindex="0" role="slider" aria-label="X frequency" aria-valuemin="1" aria-valuemax="7" aria-valuenow="3"><i></i></div><span>X · FREQ</span></div>
-            <div class="knob-w"><div class="knob" data-knob="b" data-min="1" data-max="7" data-val="2" tabindex="0" role="slider" aria-label="Y frequency" aria-valuemin="1" aria-valuemax="7" aria-valuenow="2"><i></i></div><span>Y · FREQ</span></div>
-            <div class="knob-w"><div class="knob" data-knob="p" data-min="0" data-max="10" data-val="4" tabindex="0" role="slider" aria-label="Persistence" aria-valuemin="0" aria-valuemax="10" aria-valuenow="4"><i></i></div><span>PERSIST</span></div>
+            <div class="knob-w"><div class="knob" data-knob="a" data-min="1" data-max="7" data-val="3" tabindex="0" role="slider" aria-label="X frequency" aria-valuemin="1" aria-valuemax="7" ariavaluenow="3"><i></i></div><span>X FREQ</span></div>
+            <div class="knob-w"><div class="knob" data-knob="b" data-min="1" data-max="7" data-val="2" tabindex="0" role="slider" aria-label="Y frequency" aria-valuemin="1" aria-valuemax="7" ariavaluenow="2"><i></i></div><span>Y FREQ</span></div>
+            <div class="knob-w"><div class="knob" data-knob="p" data-min="0" data-max="10" data-val="4" tabindex="0" role="slider" aria-label="Persistence" aria-valuemin="0" aria-valuemax="10" ariavaluenow="4"><i></i></div><span>PERSIST</span></div>
           </div>
           <div class="scope-status"><span id="v86-status">awaiting operator</span><span id="focus-indicator">CLICK SCREEN TO TYPE</span></div>
           <div class="scope-keys">
             <button class="key" id="term-copy-btn" type="button" title="Copy selection, or entire terminal buffer">COPY</button>
-            <button class="key" id="tf-file" type="button" data-cur="CAT">/root/.flag</button>
           </div>
         </div>
       </div>
@@ -466,14 +460,13 @@ html.light .note,html.light .scope-face,html.light .panel,html.light .lightbox,h
   <section class="sec" id="projects" data-sec="03 PROJECTS" data-tool="UV LAMP">
     <div class="wrap">
       <div class="sec-head">
-        <span class="tag">03 · SECURE DOCUMENT</span>
         <h2 class="h2 rv">Break it, <em>learn it,</em> build it.</h2>
-        <p class="lede rv">Every project is issued as a security note: guilloché, microprint, a foil strip and a serial number. <b>Your cursor is a UV lamp</b>. Shine it on a note to see the hidden ink.</p>
+        <p class="lede rv">Stuff I built, mostly cuz I wanted to know how it works under the hood. Some of it's live, the rest is on my github.</p>
         <div class="live-row rv">
-          <a class="key" href="https://threat.tetstack.dev" target="_blank" rel="noopener noreferrer" data-cur="LAUNCH"><span>●</span>threat.tetstack.dev</a>
-          <a class="key" href="https://plebis.tetstack.dev" target="_blank" rel="noopener noreferrer" data-cur="LAUNCH"><span>●</span>plebis.tetstack.dev</a>
-          <a class="key" href="https://chaos.tetstack.dev" target="_blank" rel="noopener noreferrer" data-cur="LAUNCH"><span>●</span>chaos.tetstack.dev</a>
-          <a class="key" href="https://logs.tetstack.dev" target="_blank" rel="noopener noreferrer" data-cur="LAUNCH"><span>●</span>logs.tetstack.dev</a>
+          <a class="key" href="https://threat.tetstack.dev" target="_blank" rel="noopener noreferrer" data-cur="LAUNCH">threat.tetstack.dev</a>
+          <a class="key" href="https://plebis.tetstack.dev" target="_blank" rel="noopener noreferrer" data-cur="LAUNCH">plebis.tetstack.dev</a>
+          <a class="key" href="https://chaos.tetstack.dev" target="_blank" rel="noopener noreferrer" data-cur="LAUNCH">chaos.tetstack.dev</a>
+          <a class="key" href="https://logs.tetstack.dev" target="_blank" rel="noopener noreferrer" data-cur="LAUNCH">logs.tetstack.dev</a>
         </div>
         <div class="repo-head rv"><span id="repo-status">syncing with github…</span><a href="https://github.com/PicasoTheDeal?tab=repositories" target="_blank" rel="noopener noreferrer">view all on github →</a></div>
       </div>
@@ -486,23 +479,22 @@ html.light .note,html.light .scope-face,html.light .panel,html.light .lightbox,h
   <section class="sec" id="designs" data-sec="04 DESIGNS" data-tool="LIGHT">
     <div class="wrap">
       <div class="sec-head">
-        <span class="tag">04 · DAGUERREOTYPE</span>
         <h2 class="h2 rv">Anything else I do that <em>no one cares</em> about.</h2>
-        <p class="lede rv">Silver mirror plates, 1839 style. A daguerreotype only shows a positive image at the right angle. <b>Move the light</b> (cursor, or tilt your phone) and each plate flips from negative to positive.</p>
+        <p class="lede rv">Random side stuff I made for fun when I should've been doing something else.</p>
       </div>
       <div class="plates" id="plates"></div>
       <div class="lab">
         <figure class="plate-s rv">
           <div class="ps-frame"><pre id="donut-pre" aria-hidden="true"></pre></div>
-          <figcaption><span>THE-DONUT.EXE · z-buffered torus</span><a href="https://github.com/PicasoTheDeal/The-Donut" target="_blank" rel="noopener noreferrer">source →</a></figcaption>
+          <figcaption><span>THE-DONUT z-buffered torus</span><a href="https://github.com/PicasoTheDeal/The-Donut" target="_blank" rel="noopener noreferrer">source →</a></figcaption>
         </figure>
         <figure class="plate-s rv">
           <div class="ps-frame chaos-wrap"><button class="chaos-play" id="chaos-play" type="button" data-cur="LAUNCH">▶ expose chaos.exe</button><iframe data-src="https://chaos.tetstack.dev/" id="chaos-iframe" title="Controlled Chaos" allow="autoplay; fullscreen" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-          <figcaption><span>CHAOS.EXE · chaos.tetstack.dev</span><a href="https://chaos.tetstack.dev/" target="_blank" rel="noopener noreferrer">full screen →</a></figcaption>
+          <figcaption><span>CHAOS.EXE chaos.tetstack.dev</span><a href="https://chaos.tetstack.dev/" target="_blank" rel="noopener noreferrer">full screen →</a></figcaption>
         </figure>
         <figure class="plate-s rv">
           <div class="ps-frame cal"><img src="https://raw.githubusercontent.com/PicasoTheDeal/PicasoTheDeal/main/metrics.plugin.isocalendar.svg" alt="PicasoTheDeal's isometric commit calendar" loading="lazy"></div>
-          <figcaption><span>COMMIT CALENDAR · isometric</span><a href="https://github.com/PicasoTheDeal" target="_blank" rel="noopener noreferrer">github →</a></figcaption>
+          <figcaption><span>COMMIT CALENDAR isometric</span><a href="https://github.com/PicasoTheDeal" target="_blank" rel="noopener noreferrer">github →</a></figcaption>
         </figure>
       </div>
     </div>
@@ -511,9 +503,8 @@ html.light .note,html.light .scope-face,html.light .panel,html.light .lightbox,h
   <section class="sec" id="tools" data-sec="05 TOOLS" data-tool="MAGNET">
     <div class="wrap">
       <div class="sec-head">
-        <span class="tag">05 · FERROFLUID</span>
         <h2 class="h2 rv">Tools and languages I use <em>(know and partially know)</em></h2>
-        <p class="lede rv">Three pools of magnetic fluid on a steel plate. <b>Your cursor is the magnet</b>. Hover a tool and the fluid spikes toward it.</p>
+        <p class="lede rv">The stuff I use pretty much every day, plus some I'm still figuring out.</p>
       </div>
       <div class="ferro rv" id="ferro">
         <canvas id="ferro-cv" aria-hidden="true"></canvas>
@@ -521,7 +512,7 @@ html.light .note,html.light .scope-face,html.light .panel,html.light .lightbox,h
       </div>
       <div class="tools-lower">
         <div class="lcd-panel logbox rv">
-          <div class="lcd-head"><span class="ink-gold">LOG</span><span>TELEMETRY · logs.tetstack.dev</span><span class="ink-red">REC</span></div>
+          <div class="lcd-head"><span class="ink-gold">LOG</span><span>TELEMETRY logs.tetstack.dev</span><span class="ink-red">REC</span></div>
           <div id="blog-telemetry-status" class="log-status">[ querying remote log manifest... ]</div>
           <div id="blog-telemetry-list" class="log-list" hidden></div>
         </div>
@@ -537,9 +528,8 @@ html.light .note,html.light .scope-face,html.light .panel,html.light .lightbox,h
   <section class="sec" id="record" data-sec="06 RECORD" data-tool="LIGHT">
     <div class="wrap">
       <div class="sec-head">
-        <span class="tag">06 · LASER ENGRAVING</span>
         <h2 class="h2 rv">The part where I tell you <em>what I've done.</em></h2>
-        <p class="lede rv">Laser-etched into brushed steel. The light follows your cursor, or your phone's tilt.</p>
+        <p class="lede rv">Hackathons and stuff I've been part of. Not a long list yet, I'm working on it.</p>
       </div>
       <div class="steels" id="steels">
         <article class="steel" data-engrave>
@@ -551,7 +541,7 @@ html.light .note,html.light .scope-face,html.light .panel,html.light .lightbox,h
         </article>
         <article class="steel" data-engrave>
           <div class="steel-shine"></div>
-          <div class="steel-meta"><span>ALX · KURIFTU</span><span>COMPETITOR</span><span class="ink-red">Nº 002</span></div>
+          <div class="steel-meta"><span>ALX KURIFTU</span><span>COMPETITOR</span><span class="ink-red">Nº 002</span></div>
           <h3 class="engrave">Kuriftu-Sponsored ALX Hackathon</h3>
           <p>Participated in ALX hackathons sponsored by Kuriftu — team-based hackathon to make a product for Kuriftu.</p>
           <i class="laser"></i>
@@ -560,7 +550,7 @@ html.light .note,html.light .scope-face,html.light .panel,html.light .lightbox,h
 
       <div class="contact" id="contact">
         <div class="lcd-device rv" id="lcd-device">
-          <div class="lcd-top"><span class="chrome-t">TETSTACK</span><span class="ink-gold">MAIL · CHRONO</span><span class="ink-blue small">REMOTE-READY</span></div>
+          <div class="lcd-top"><span class="chrome-t">TETSTACK</span><span class="ink-gold">MAIL CHRONO</span><span class="ink-blue small">REMOTE-READY</span></div>
           <a class="lcd-screen" href="mailto:picasothedeal.com@gmail.com" data-cur="EMAIL" aria-label="Email picasothedeal.com@gmail.com">
             <span class="lcd-row1"><span class="lcd-lbl">END OF TAPE</span><span class="seg seg-sm" id="lcd-date">SU 01</span></span>
             <span class="lcd-ghost seg" aria-hidden="true">~~~~~~~~~~~~~~</span>
@@ -579,19 +569,6 @@ html.light .note,html.light .scope-face,html.light .panel,html.light .lightbox,h
     </div>
   </section>
 </main>
-
-<div class="modal" id="flag-modal" hidden>
-  <div class="panel">
-    <div class="panel-bar"><span class="t">cat /root/.flag</span><button id="flag-close" type="button" aria-label="Close">×</button></div>
-    <pre class="flag-content">you read the source. respect.
-
-<a class="flag-tag" href="https://t.me/TetstackFiles" target="_blank" rel="noopener noreferrer">flag{https://t.me/TetstackFiles}</a>
-
-keep breaking things — that's the whole point.
-
-  — k.</pre>
-  </div>
-</div>
 
 <div class="lightbox" id="lightbox" hidden>
   <button class="lb-close" id="lb-close" type="button" aria-label="Close">×</button>
@@ -913,9 +890,9 @@ keep breaking things — that's the whole point.
     grid.innerHTML = own.map(function (r, i) {
       var m = META[r.name] || {}, lang = r.language || '—', live = liveOf(r), liveHost = live.replace(/^https?:\/\//, '');
       var desc = m.desc || r.description || 'Captured from the GitHub stream. Open to inspect.';
-      var micro = (r.name + ' · ' + desc + ' · ').toUpperCase(); micro = micro + micro + micro;
+      var micro = (r.name + desc).toUpperCase(); micro = micro + micro + micro;
       var serial = 'TS ' + pad(i + 1, 4) + ' ' + String.fromCharCode(65 + (r.name.length % 26));
-      var uv = ''; for (var k = 0; k < 14; k++) uv += 'TETSTACK · ' + r.name.toUpperCase() + ' · ' + String(lang).toUpperCase() + ' · VERIFIED · ';
+      var uv = ''; for (var k = 0; k < 14; k++) uv += 'TETSTACK ' + r.name.toUpperCase() + String(lang).toUpperCase() + ' VERIFIED';
       return '<article class="note"><a class="note-link" href="' + esc(r.extra ? live : r.html_url) + '" target="_blank" rel="noopener noreferrer" data-cur="' + (r.extra ? 'LAUNCH' : 'INSPECT') + '" aria-label="' + esc(r.name) + '"></a>' + guilloche(r.name) +
         '<div class="note-micro t">' + esc(micro) + '</div><div class="note-micro b">' + esc(micro) + '</div>' +
         '<div class="note-foil"><i></i></div><div class="note-denom">' + pad(i + 1) + '</div>' +
@@ -923,9 +900,9 @@ keep breaking things — that's the whole point.
         '<h3>' + esc(r.name.replace(/-/g, '‑')) + '</h3>' + (m.subtitle ? '<div class="sub">' + esc(m.subtitle) + '</div>' : '') +
         '<p>' + esc(desc) + '</p>' +
         '<div class="note-meta"><span class="lang">' + esc(lang) + '</span>' + (r.extra ? '' : '<span>★ ' + (r.stargazers_count || 0) + '</span><span>⑂ ' + (r.forks_count || 0) + '</span>') + (live ? '<a class="note-live" href="' + esc(live) + '" target="_blank" rel="noopener noreferrer" data-cur="LAUNCH">live ↗ ' + esc(liveHost) + '</a>' : '') + '<span class="sig">k.</span></div>' +
-        '<div class="note-uv"><div class="uv-pattern">' + esc(uv) + '</div><div class="uv-stamp">GENUINE<small>' + esc(String(lang).toUpperCase()) + ' · ' + serial + '</small></div></div></article>';
+        '<div class="note-uv"><div class="uv-pattern">' + esc(uv) + '</div><div class="uv-stamp">GENUINE<small>' + esc(String(lang).toUpperCase()) + serial + '</small></div></div></article>';
     }).join('');
-    $('#repo-status').innerHTML = live ? 'synced with github · ' + own.length + ' notes issued' : 'offline register · ' + own.length + ' notes';
+    $('#repo-status').innerHTML = live ? 'synced with github ' + own.length + ' notes issued' : 'offline register  ' + own.length + ' notes';
     if (live) $('#stat-repos').setAttribute('data-count', own.length);
     bindNotes(); observeRv();
   }
@@ -977,7 +954,7 @@ keep breaking things — that's the whole point.
     POSTERS.forEach(function (n, i) {
       var src = 'assets/image-' + n + '.jpg', alt = 'Poster design ' + n;
       var b = doc.createElement('button'); b.type = 'button'; b.className = 'plate rv'; b.setAttribute('data-cur', 'DEVELOP'); b.setAttribute('aria-label', 'Open ' + alt);
-      b.innerHTML = '<div class="plate-win"><img class="pos" src="' + src + '" alt="' + alt + '" loading="lazy" draggable="false"><img class="neg" src="' + src + '" alt="" loading="lazy" draggable="false"><div class="sheen"></div><div class="tarnish"></div></div><div class="plate-cap"><span>Plate Nº ' + pad(i + 1) + '</span><span>Ag · 1839</span></div>';
+      b.innerHTML = '<div class="plate-win"><img class="pos" src="' + src + '" alt="' + alt + '" loading="lazy" draggable="false"><img class="neg" src="' + src + '" alt="" loading="lazy" draggable="false"><div class="sheen"></div><div class="tarnish"></div></div><div class="plate-cap"><span>Plate Nº ' + pad(i + 1) + '</span><span>Ag 1839</span></div>';
       b.addEventListener('click', function () { openLB(src, alt); });
       host.appendChild(b);
       plates.push({ el: b, win: b.querySelector('.plate-win'), negEl: b.querySelector('.neg'), sheen: b.querySelector('.sheen'), neg: -1, sx: '' });
@@ -1183,7 +1160,7 @@ keep breaking things — that's the whole point.
         theme: { background: 'rgba(0,0,0,0)', foreground: '#cdeebd', cursor: '#eaffdf', cursorAccent: '#050806', selectionBackground: 'rgba(205,238,189,0.3)', black: '#050806', white: '#eaffdf', brightWhite: '#ffffff' } });
       var fit = new FitAddon.FitAddon(); term.loadAddon(fit); term.open(screen); fit.fit(); V.term = term;
       var fi = $('#focus-indicator');
-      if (term.textarea) { term.textarea.addEventListener('focus', function () { fi.textContent = 'TYPING · CLICK OUTSIDE TO RELEASE'; }); term.textarea.addEventListener('blur', function () { fi.textContent = 'CLICK SCREEN TO TYPE'; }); }
+      if (term.textarea) { term.textarea.addEventListener('focus', function () { fi.textContent = 'TYPING CLICK OUTSIDE TO RELEASE'; }); term.textarea.addEventListener('blur', function () { fi.textContent = 'CLICK SCREEN TO TYPE'; }); }
       say('booting kernel (6.8.12)...');
       var emu = new Ctor({
         wasm_path: 'v86_assets/v86.wasm', memory_size: 134217728, vga_memory_size: 2097152, screen_container: $('#v86-hidden-screen'),
@@ -1196,7 +1173,7 @@ keep breaking things — that's the whole point.
       var flush = function () { sched = false; if (!pending) return; var s = pending; pending = ''; if (s.length > 24576) s = s.slice(-16384); term.write(s); };
       emu.add_listener('serial0-output-byte', function (b) { var ch = String.fromCharCode(b); if (ch === '\r') return; pending += ch; if (pending.length > 49152) pending = pending.slice(-16384); if (!sched) { sched = true; requestAnimationFrame(flush); } });
       term.onData(function (d) { for (var i = 0; i < d.length; i++) emu.serial0_send(d[i]); });
-      say('serial0 @ 115200 · linked'); V.initialized = true;
+      say('serial0 @ 115200 linked'); V.initialized = true;
 
       var tv = true, setRun = function () { try { if (tv && !doc.hidden) { if (!emu.is_running()) emu.run(); } else if (emu.is_running()) emu.stop(); } catch (e) {} };
       new IntersectionObserver(function (es) { tv = es[0].isIntersecting; setRun(); }, { rootMargin: '80px' }).observe($('#gh-terminal'));
@@ -1216,13 +1193,7 @@ keep breaking things — that's the whole point.
   function closeLB() { lb.hidden = true; }
   $('#lb-close').addEventListener('click', closeLB);
   lb.addEventListener('click', function (e) { if (e.target === lb) closeLB(); });
-  var fm = $('#flag-modal');
-  function openFlag() { fm.hidden = false; }
-  $('#tf-file').addEventListener('click', openFlag);
-  $('#flag-close').addEventListener('click', function () { fm.hidden = true; });
-  fm.addEventListener('click', function (e) { if (e.target === fm) fm.hidden = true; });
-
-  doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeLB(); fm.hidden = true; } });
+  doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeLB(); } });
   $('#rewind').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }); });
 
   var last = performance.now(), T = 0, lcx = -1, lcy = -1, scopeAcc = 0, ferroAcc = 0;
@@ -1261,7 +1232,7 @@ keep breaking things — that's the whole point.
 
   try {
     console.log('%cTETSTACK', 'font:800 26px Unbounded,sans-serif;color:#ecebe2;background:#1b1c1b;padding:4px 10px');
-    console.log('%csix surfaces: pinscreen · oscilloscope · secure document · daguerreotype · ferrofluid · laser steel.\nthe flag lives in /root.', 'font:12px monospace;color:#b5bba8');
+    console.log('%csix surfaces: pinscreen , oscilloscope , secure , document , daguerreotype , ferrofluid , laser steel.', 'font:12px monospace;color:#b5bba8');
   } catch (e) {}
 })();
 </script>
