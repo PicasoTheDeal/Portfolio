@@ -739,73 +739,133 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
   $('#rewind').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }); });
   $$('.cert').forEach(function (b) { b.addEventListener('click', function () { openLB(b.getAttribute('data-src'), b.querySelector('img').alt); }); });
 
-  /* posters: a scrambled pin-board. New order, sizes, tilts and nudges every visit,
-     packed with a dense grid so it still fits the sheet with no big holes. */
-  var POSTERS = ['01', '02', '03', '04', '05', '06', '07'];
-  var ASPECT = { '06': 2304 / 3456 };   /* height / width; everything else is 4:5 */
   (function () {
-    var host = $('#plates'), order = POSTERS.slice(), items = [];
-    for (var k = order.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var t = order[k]; order[k] = order[j]; order[j] = t; }
-    order.forEach(function (n) {
-      var src = 'assets/image-' + n + '.jpg', alt = 'Poster ' + n;
-      var b = doc.createElement('button');
-      b.type = 'button'; b.className = 'rv tape';
-      b.style.setProperty('--r', rnd(-4.5, 4.5).toFixed(2) + 'deg');
-      b.style.setProperty('--tr', rnd(-9, 9).toFixed(1) + 'deg');
-      b.style.setProperty('--dy', rnd(-6, 22).toFixed(0) + 'px');
-      b.style.setProperty('--z', String(1 + Math.floor(Math.random() * 3)));
-      b.setAttribute('aria-label', 'Open ' + alt);
-      b.innerHTML = '<span class="pic"><img src="' + src + '" alt="' + alt + '" loading="lazy" draggable="false"></span>';
-      b.addEventListener('click', function () { openLB(src, alt); });
-      host.appendChild(b);
-      items.push({ el: b, ratio: ASPECT[n] || 1.25, wide: (ASPECT[n] || 1.25) < 1 });
+  var host = $('#plates'); if (!host) return;
+  var EXTS = ['jpg','jpeg','png','webp','avif'], MAXN = 200, MISSES = 3, BATCH = 8;
+  var ROW = 6, PAD = 18, CACHE = 'tetstack-posters-v2';
+  var items = [], lastW = 0;
+
+  function probe(url) {
+    return new Promise(function (res) {
+      var im = new Image();
+      im.onload = function () { res(im.naturalWidth ? { src: url, w: im.naturalWidth, h: im.naturalHeight } : null); };
+      im.onerror = function () { res(null); };
+      im.src = url;
     });
-    /* skyline packing: random sizes and nudges, but every poster drops into the
-       lowest open gap, so the board stays tight with no big holes */
-    items.forEach(function (it) { it.pick = Math.random(); it.tie = Math.random(); it.dx = rnd(-12, 12); });
-    var ROW = 6;
-    function layout() {
-      var W = host.clientWidth; if (!W) return;
-      var cols = W < 640 ? 4 : 12, choices = cols === 12 ? [3, 4, 4, 5] : [2, 2, 2, 4];
-      host.style.setProperty('--cols', cols);
-      var gap = parseFloat(getComputedStyle(host).columnGap) || 0, colW = (W - gap * (cols - 1)) / cols;
-      var sky = []; for (var c = 0; c < cols; c++) sky.push(0);
-      var MIN = choices[0], MAXS = cols === 12 ? 6 : 4;
-      function lowestRun(tie) {
-        for (;;) {
-          var low = Math.min.apply(null, sky), x0 = -1, best = null;
-          for (var i = 0; i <= cols; i++) {
-            if (i < cols && sky[i] === low) { if (x0 < 0) x0 = i; }
-            else if (x0 >= 0) { var run = { x: x0, w: i - x0 }; if (!best || run.w > best.w || (run.w === best.w && tie > .5)) best = run; x0 = -1; }
-          }
-          if (best.w >= MIN) return best;
-          /* gap too narrow for any poster: level it up to its lower neighbour */
-          var l = best.x > 0 ? sky[best.x - 1] : Infinity, r = best.x + best.w < cols ? sky[best.x + best.w] : Infinity, to = Math.min(l, r);
-          for (var j = best.x; j < best.x + best.w; j++) sky[j] = to;
-        }
-      }
-      items.forEach(function (it) {
-        var best = lowestRun(it.tie);
-        /* sizes that leave either no gap or a usable one */
-        var fits = choices.filter(function (n) { var rem = best.w - n; return n <= best.w && (rem === 0 || rem >= MIN); });
-        if (!fits.length) fits = [Math.min(best.w, MAXS)];
-        var cs = fits[Math.floor(it.pick * fits.length)];
-        if (it.wide) cs = Math.max(cs, Math.min(best.w, MAXS));
-        var x = it.tie > .5 ? best.x : best.x + best.w - cs;   /* hug one side of the gap */
-        var w = colW * cs + gap * (cs - 1), rs = Math.ceil((w * it.ratio + gap + 18) / ROW);
-        var y = 0; for (var k = x; k < x + cs; k++) y = Math.max(y, sky[k]);
-        for (k = x; k < x + cs; k++) sky[k] = y + rs;
-        it.el.style.gridColumn = (x + 1) + ' / span ' + cs;
-        /* nudge, but never off the edge of the sheet */
-        var dx = it.dx * (cols === 12 ? 1 : .4); if (x === 0) dx = Math.abs(dx); if (x + cs === cols) dx = -Math.abs(dx);
-        it.el.style.setProperty('--dx', dx.toFixed(0) + 'px');
-        it.el.style.gridRow = (y + 1) + ' / span ' + rs;
+  }
+  function probeIndex(n) {
+    var p = String(n).padStart(2, '0');
+    var names = p === String(n) ? [p] : [p, String(n)];
+    var urls = [];
+    names.forEach(function (nm) { EXTS.forEach(function (e) { urls.push('assets/image-' + nm + '.' + e); }); });
+    return urls.reduce(function (chain, u) {
+      return chain.then(function (hit) { return hit || probe(u); });
+    }, Promise.resolve(null));
+  }
+  function discover() {
+    var found = [], n = 1, miss = 0;
+    return (function batch() {
+      if (miss >= MISSES || n > MAXN) return Promise.resolve(found);
+      var idx = []; while (idx.length < BATCH && n <= MAXN) idx.push(n++);
+      return Promise.all(idx.map(probeIndex)).then(function (rs) {
+        rs.forEach(function (h, k) { if (h) { h.n = idx[k]; found.push(h); miss = 0; } else miss++; });
+        return batch();
       });
+    })();
+  }
+
+  function build(list) {
+    host.innerHTML = '';
+    items = list.map(function (p) {
+      return { src: p.src, w: p.w, h: p.h, alt: 'Poster ' + p.n, ratio: p.h / p.w,
+               pick: Math.random(), tie: Math.random(), dx: rnd(-10, 10) };
+    });
+    for (var k = items.length - 1; k > 0; k--) {
+      var j = (Math.random() * (k + 1)) | 0, t = items[k]; items[k] = items[j]; items[j] = t;
     }
+    items.forEach(function (it) {
+      var b = doc.createElement('button'), pic = doc.createElement('span'), img = doc.createElement('img');
+      b.type = 'button'; b.className = 'rv tape';
+      b.style.setProperty('--r',  rnd(-3.5, 3.5).toFixed(2) + 'deg');
+      b.style.setProperty('--tr', rnd(-9, 9).toFixed(1) + 'deg');
+      b.style.setProperty('--dy', rnd(-4, 4).toFixed(0) + 'px');
+      b.style.setProperty('--z',  String(1 + ((Math.random() * 3) | 0)));
+      b.setAttribute('aria-label', 'Open ' + it.alt);
+      pic.className = 'pic';
+      img.src = it.src; img.alt = it.alt; img.loading = 'lazy'; img.draggable = false;
+      img.width = it.w; img.height = it.h;
+      pic.appendChild(img); b.appendChild(pic);
+      b.addEventListener('click', function () { openLB(it.src, it.alt); });
+      host.appendChild(b);
+      it.el = b;
+    });
     layout();
-    if ('ResizeObserver' in window) new ResizeObserver(layout).observe(host); else window.addEventListener('resize', layout);
     observeRv();
-  })();
+  }
+
+  function layout() {
+    if (!items.length) return;
+    var W = host.clientWidth; if (!W) return;
+    lastW = W;
+    var cols = W < 640 ? 4 : 12, choices = cols === 12 ? [3,4,4,5] : [2,2,2,4];
+    host.style.setProperty('--cols', cols);
+    var gap = parseFloat(getComputedStyle(host).columnGap) || 0;
+    var colW = (W - gap * (cols - 1)) / cols, MIN = Math.min.apply(null, choices), sky = [];
+    for (var c = 0; c < cols; c++) sky.push(0);
+
+    function lowest(tie) {
+      for (;;) {
+        var low = Math.min.apply(null, sky), x0 = -1, best = null;
+        for (var i = 0; i <= cols; i++) {
+          if (i < cols && sky[i] === low) { if (x0 < 0) x0 = i; }
+          else if (x0 >= 0) {
+            var run = { x: x0, w: i - x0 };
+            if (!best || run.w > best.w || (run.w === best.w && tie > .5)) best = run;
+            x0 = -1;
+          }
+        }
+        if (best.w >= MIN) return best;
+        var l = best.x ? sky[best.x - 1] : Infinity,
+            r = best.x + best.w < cols ? sky[best.x + best.w] : Infinity, to = Math.min(l, r);
+        for (var j = best.x; j < best.x + best.w; j++) sky[j] = to;
+      }
+    }
+
+    items.forEach(function (it) {
+      var best = lowest(it.tie);
+      var fits = choices.filter(function (n) { return n <= best.w && (best.w === n || best.w - n >= MIN); });
+      if (!fits.length) fits = [Math.min(best.w, cols)];
+      var cs = fits[(it.pick * fits.length) | 0];
+      if (it.ratio < 1) cs = Math.max(cs, Math.min(best.w, cols));
+      var x = it.tie > .5 ? best.x : best.x + best.w - cs;
+      var w = colW * cs + gap * (cs - 1);
+      var rows = Math.ceil((w * it.ratio + PAD) / ROW), y = 0;
+      for (var k = x; k < x + cs; k++) if (sky[k] > y) y = sky[k];
+      for (k = x; k < x + cs; k++) sky[k] = y + rows;
+      it.el.style.gridColumn = (x + 1) + ' / span ' + cs;
+      it.el.style.gridRow    = (y + 1) + ' / span ' + rows;
+      var dx = it.dx * (cols === 12 ? 1 : .4);
+      if (x === 0 && x + cs === cols) dx = 0;
+      else if (x === 0) dx = Math.abs(dx);
+      else if (x + cs === cols) dx = -Math.abs(dx);
+      it.el.style.setProperty('--dx', dx.toFixed(0) + 'px');
+    });
+  }
+
+  if ('ResizeObserver' in window)
+    new ResizeObserver(function (es) { if (Math.round(es[0].contentRect.width) !== lastW) layout(); }).observe(host);
+  else window.addEventListener('resize', layout);
+
+  var cached = null;
+  try { cached = JSON.parse(sessionStorage.getItem(CACHE) || 'null'); } catch (e) {}
+  if (cached && cached.length) build(cached);
+
+  discover().then(function (found) {
+    if (!found.length) { if (!cached) host.innerHTML = '<p class="mono">No posters found in assets/.</p>'; return; }
+    try { sessionStorage.setItem(CACHE, JSON.stringify(found)); } catch (e) {}
+    if (!cached || JSON.stringify(cached) !== JSON.stringify(found)) build(found);
+  });
+})();
 
   (function () {
     var grid = $('#cal-grid'), st = $('#cal-status'), leg = $('#cal-legend');
