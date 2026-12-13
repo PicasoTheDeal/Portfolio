@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="Tetstack — Kirubel. Security researcher and software engineer in Addis Ababa. Projects, research, designs and a Linux kernel you can boot in the browser.">
+<meta name="description" content="Tetstack — Kirubel. Security researcher and software engineer in Addis Ababa. Security tools, research and a Linux kernel you can boot in the browser.">
 <meta name="theme-color" content="#111111">
 <meta property="og:title" content="Tetstack — Kirubel">
 <meta property="og:description" content="Security researcher and software engineer. I break things to learn them.">
@@ -127,18 +127,11 @@ img{display:block;max-width:100%}
 @media (prefers-reduced-motion:reduce){.dd path{stroke-dashoffset:0;transition:none}.boil{filter:none}}
 
 /* ── desk + sheet ─────────────────────────────────────── */
-.ticker{height:38px;overflow:hidden;display:flex;align-items:center;color:#efeadf;font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.02em;white-space:pre;-webkit-font-smoothing:subpixel-antialiased}
-.ticker-track{display:flex;flex:none;animation:tick 40s linear infinite;will-change:transform;backface-visibility:hidden}
-.ticker-track span{padding-right:0}
-.ticker b{color:#efeadf;font-weight:600;font-size:14px;padding:0 .35em}
-@keyframes tick{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
-@media (prefers-reduced-motion:reduce){.ticker-track{animation:none}}
-
-.sheet{position:relative;isolation:isolate;margin:0 var(--frame) var(--frame);background:var(--bg);border-radius:clamp(14px,2vw,30px);overflow:clip;transition:background .5s var(--ease),color .5s var(--ease)}
+.sheet{position:relative;isolation:isolate;margin:var(--frame);background:var(--bg);border-radius:clamp(14px,2vw,30px);overflow:clip;transition:background .5s var(--ease),color .5s var(--ease)}
 .sheet::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:var(--paper);background-size:260px 260px}
 
 /* ── nav (a pill pinned to the sheet) ─────────────────── */
-.nav{position:sticky;top:12px;z-index:80;display:flex;align-items:center;gap:22px;width:fit-content;max-width:calc(100% - 24px);margin:14px auto 0;padding:7px 8px 7px 16px;border:1.5px solid var(--fg);border-radius:999px;background:var(--bg);box-shadow:0 8px 28px -18px rgba(0,0,0,.6);transition:background .5s var(--ease)}
+.nav{position:sticky;top:18px;z-index:80;display:flex;align-items:center;gap:22px;width:fit-content;max-width:calc(100% - 24px);margin:28px auto 0;padding:7px 8px 7px 16px;border:1.5px solid var(--fg);border-radius:999px;background:var(--bg);box-shadow:0 8px 28px -18px rgba(0,0,0,.6);transition:background .5s var(--ease)}
 .brand{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:600;font-size:13px;letter-spacing:-.01em}
 .brand svg{width:11px;height:18px}
 .brand .lg-ink{stroke:var(--fg)}.brand .lg-ink rect{fill:var(--fg)}
@@ -182,8 +175,7 @@ img{display:block;max-width:100%}
 .word .ln{overflow:hidden;padding-bottom:.04em}
 .ready .word .w>span{transform:none}
 .ready .word .l2 .w>span{transition-delay:.1s}
-.star{display:inline-block;width:.78em;height:.78em;margin:0 .02em;vertical-align:baseline;animation:spin 22s linear infinite}
-.star:hover{animation-duration:2.4s}
+.star{display:inline-block;width:.78em;height:.78em;margin:0 .02em;vertical-align:baseline}
 @keyframes spin{to{transform:rotate(1turn)}}
 @media (prefers-reduced-motion:reduce){.star{animation:none}}
 .fo{position:relative;display:inline-block;width:.76em;height:.76em;margin:0 .02em;border-radius:50%;border:.15em solid var(--fg);background:var(--bg);overflow:hidden}
@@ -239,7 +231,7 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
 .kid{position:relative;grid-column:2/span 2;justify-self:center;width:min(100%,340px);margin-top:clamp(20px,3vw,44px)}
 .kid img{position:relative;z-index:1;width:100%;height:auto;rotate:-3deg;filter:drop-shadow(0 14px 18px rgba(0,0,0,.28));transition:rotate .6s var(--ease)}
 .kid:hover img{rotate:1deg}
-.kid-burst{position:absolute;z-index:0;width:62%;aspect-ratio:1;right:-16%;top:-12%;color:var(--fg);animation:spin 40s linear infinite}
+.kid-burst{position:absolute;z-index:0;width:62%;aspect-ratio:1;right:-16%;top:-12%;color:var(--fg)}
 .kid figcaption{position:absolute;z-index:2;left:-110px;bottom:18%;width:100px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;rotate:-4deg}
 .kid figcaption .it{font-size:30px;line-height:1;color:var(--fg)}
 .kid figcaption svg{width:58px;height:40px;margin-left:30px}
@@ -311,49 +303,60 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv,.word .w>span{transition:none;opacity:1;transform:none}}
 
-/* ── work index ────────────────────────────────────────── */
-.work{border-top:1.5px solid var(--fg)}
-.row{display:grid;grid-template-columns:56px 1.05fr 1.4fr 160px;gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line-2);position:relative;transition:opacity .35s,padding .45s var(--ease)}
-.work:hover .row{opacity:.42}.work .row:hover{opacity:1;padding-left:10px}
-.row .idx{position:relative;font-family:var(--mono);font-size:12px;color:var(--fg-2)}
-.row .idx svg{position:absolute;left:-22px;top:-1px;width:15px;height:15px;opacity:0;transform:rotate(-120deg) scale(.4);transition:opacity .3s,transform .6s var(--ease)}
-.row:hover .idx svg{opacity:1;transform:none}
-.row h3{font-family:var(--display);font-weight:600;font-size:clamp(16px,1.35vw,20px);letter-spacing:-.03em;line-height:1.2;text-transform:uppercase}
-.row h3 a::after{content:"";position:absolute;inset:0}
-.row .sub{display:block;margin-top:4px;font-family:var(--scrawl);font-style:normal;font-weight:700;font-size:18px;text-transform:none;letter-spacing:0;color:var(--fg-2)}
-.row p{font-size:14.5px;color:var(--fg-2);max-width:58ch}
-.row .meta{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:12.5px;color:var(--fg-3);text-align:right;white-space:nowrap}
-.row .meta a{position:relative;z-index:1;font-family:var(--mono);font-size:12px;color:var(--fg);border-bottom:1.5px solid var(--fg);transition:background .3s,color .3s}
-.row .meta a:hover{background:var(--acc);color:var(--on-acc)}
-.row.skel{height:84px}
-.row.more{display:none}.work.open .row.more{display:grid}
-.work-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:22px;font-size:13.5px;color:var(--fg-2)}
-.work-foot button{border:1.5px solid var(--fg);border-radius:999px;padding:5px 16px;color:var(--fg);transition:background .3s,color .3s}
-.work-foot button:hover{background:var(--fg);color:var(--bg)}
-@media (max-width:860px){.row{grid-template-columns:36px 1fr;gap:6px 14px}.row p{grid-column:2}.row .meta{grid-column:2;flex-direction:row;flex-wrap:wrap;gap:6px 14px;margin-top:4px}.row .idx svg{display:none}.work .row:hover{padding-left:0}}
-
-/* ── designs: a pinned-up collage ─────────────────────── */
-.grid{display:grid;grid-template-columns:repeat(var(--cols,12),minmax(0,1fr));grid-auto-rows:6px;column-gap:clamp(12px,1.8vw,26px);padding-top:18px}
-.grid button{position:relative;display:block;width:100%;margin:0;align-self:start;z-index:var(--z,1);translate:var(--dx,0) var(--dy,0);rotate:var(--r,0deg);transition:rotate .6s var(--ease),scale .6s var(--ease),opacity .9s var(--ease),transform .9s var(--ease)}
-.grid button:hover{rotate:0deg;scale:1.03;z-index:6}
-.grid .pic{border-radius:4px;overflow:hidden;background:var(--img-bg);box-shadow:0 18px 30px -22px rgba(0,0,0,.55)}
-.grid img{width:100%;height:auto;display:block}
-.tape::before{content:"";position:absolute;z-index:3;top:-11px;left:50%;width:88px;height:24px;translate:-50% 0;rotate:var(--tr,-3deg);background:var(--tape);backdrop-filter:blur(1px);box-shadow:0 1px 2px rgba(0,0,0,.08);clip-path:polygon(2% 0,98% 4%,100% 30%,97% 60%,100% 100%,3% 96%,0 70%,3% 40%)}
-.grid button:focus-visible{outline:2px solid var(--fg);outline-offset:6px}
-
-.lab{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.2vw,30px);margin-top:clamp(20px,3vw,40px)}
-.lab figure{position:relative}
-.lab figure:first-child{--tr:-4deg}.lab figure:last-child{--tr:3deg}
-.lab .frame{position:relative;aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden;border-radius:6px;background:#0b0b0a;border:1.5px solid var(--fg)}
-.lab pre{font-family:var(--mono);font-size:clamp(7px,0.9vw,13px);line-height:1.05;color:#efeadf;margin:0;white-space:pre}
-.lab iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
-.lab .play[hidden]{display:none}
-.lab .play{position:absolute;inset:0;display:grid;place-items:center;background:#0b0b0a;color:#efeadf;font-size:13px;z-index:1}
-.lab .play b{font-weight:500;border:1.5px solid rgba(239,234,223,.5);border-radius:999px;padding:9px 20px;transition:background .3s,color .3s,border-color .3s}
-.lab .play:hover b{background:#efeadf;border-color:#efeadf;color:#111}
-.lab figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 2px 0;font-size:14px;color:var(--fg-2)}
-.lab figcaption span{font-family:var(--scrawl);font-style:normal;font-weight:700;font-size:19px;color:var(--fg)}
-@media (max-width:720px){.lab{grid-template-columns:1fr}}
+/* ── projects: case files ─────────────────────────────── */
+.cases{border-top:1.5px solid var(--fg)}
+.case{padding:clamp(36px,5vw,64px) 0;border-bottom:1px solid var(--line-2)}
+.case-top{display:grid;grid-template-columns:56px 1fr auto;gap:24px;align-items:start}
+.case .idx{font-family:var(--mono);font-size:12px;color:var(--fg-2);padding-top:.9em}
+.case h3{font-family:var(--display);font-weight:600;font-size:clamp(26px,3.4vw,46px);letter-spacing:-.04em;line-height:1;text-transform:uppercase}
+.case .sub{display:block;margin-top:8px;font-family:var(--scrawl);font-weight:700;font-size:clamp(20px,1.8vw,25px);line-height:1.1;color:var(--fg-2)}
+.ring{position:relative;display:grid;place-items:center;gap:2px;min-width:132px;padding:18px 22px;text-align:center;rotate:-5deg;margin-right:6px}
+.ring::before,.ring::after{content:"";position:absolute;inset:0;border:2px solid var(--fg);border-radius:50%}
+.ring::after{inset:5px -7px -3px 4px;rotate:8deg;opacity:.5}
+.ring b{font-family:var(--scrawl);font-weight:700;font-size:clamp(28px,2.6vw,38px);line-height:.95}
+.ring sup{font-size:.55em}
+.ring span{font-family:var(--scrawl);font-weight:600;font-size:17px;line-height:1;color:var(--fg-2)}
+.case-body{margin-left:80px}
+.gist{font-family:var(--serif);font-size:clamp(26px,2.8vw,40px);line-height:1.1;max-width:24ch;margin-top:clamp(16px,2.2vw,26px)}
+.aside{margin-top:16px;max-width:64ch;color:var(--fg-2);font-size:15.5px;line-height:1.6}
+.aside .it{color:var(--fg);font-size:22px;margin-right:8px}
+.vs{display:grid;grid-template-columns:1fr 96px 1fr;align-items:center;gap:10px;margin-top:clamp(30px,3.4vw,40px)}
+.vs>div{position:relative;height:100%;padding:28px 22px 20px;border:2px solid var(--fg);border-radius:var(--wob);font-size:15.5px;line-height:1.55}
+.vs .before{border-style:dashed;border-radius:var(--wob2);color:var(--fg-2)}
+.vs .after{background:var(--fg);color:var(--bg);box-shadow:4px 5px 0 var(--line-2)}
+.vs .tag{position:absolute;top:-17px;left:16px;padding:0 8px;background:var(--bg);font-family:var(--scrawl);font-weight:700;font-size:23px;line-height:1.2;color:var(--fg);rotate:-3deg}
+.vs .after .tag{rotate:2deg}
+.vs-arrow{width:96px;height:42px;justify-self:center}
+.case-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 24px;margin-top:26px}
+.stack{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.stack li{font-family:var(--mono);font-size:12px;padding:3px 11px;border:1.5px solid var(--line-2);border-radius:var(--wob2)}
+.case-links{display:flex;flex-wrap:wrap;gap:8px}
+.case-links .pill{font-size:12.5px;padding:5px 14px 6px}
+.nerd{margin-top:22px}
+.nerd summary{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;cursor:pointer;font-family:var(--scrawl);font-weight:700;font-size:24px;line-height:1.2;list-style:none}
+.nerd summary::-webkit-details-marker{display:none}
+.nerd summary::before{content:"+";align-self:center;display:inline-grid;place-items:center;width:24px;height:24px;border:2px solid var(--fg);border-radius:50%;font-family:var(--sans);font-size:16px;font-weight:600;line-height:1;transition:rotate .3s var(--ease)}
+.nerd summary span{font-family:var(--sans);font-weight:400;font-size:14px;color:var(--fg-3)}
+.nerd summary:hover span{color:var(--fg-2)}
+.nerd[open] summary::before{rotate:45deg}
+.guts{position:relative;--tr:-2deg;margin-top:20px;padding:28px clamp(18px,2.4vw,30px) 24px;border:2px solid var(--fg);border-radius:var(--wob2);box-shadow:3px 4px 0 var(--fg);max-width:960px}
+.guts ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 34px}
+.guts li{position:relative;padding-left:24px;font-size:15px;line-height:1.6;color:var(--fg-2)}
+.guts li::before{content:"";position:absolute;left:0;top:.38em;width:13px;height:13px;background:var(--fg);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 0C21 13 27 19 40 20 27 21 21 27 20 40 19 27 13 21 0 20 13 19 19 13 20 0Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 0C21 13 27 19 40 20 27 21 21 27 20 40 19 27 13 21 0 20 13 19 19 13 20 0Z'/%3E%3C/svg%3E") center/contain no-repeat}
+.guts code{font-family:var(--mono);font-size:.82em;color:var(--fg);background:var(--tape);padding:.08em .4em;border-radius:3px;overflow-wrap:anywhere}
+@media (max-width:760px){.guts ul{grid-template-columns:1fr}}
+.fun{font-family:var(--scrawl);font-weight:700;font-size:clamp(32px,3.2vw,46px);line-height:1;margin-top:clamp(56px,7vw,96px);padding-bottom:10px;rotate:-1.5deg;width:fit-content}
+.case.small h3{font-size:clamp(22px,2.6vw,34px)}
+.case.small .gist{font-size:clamp(22px,2.2vw,30px)}
+.work-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:22px;font-size:13.5px;color:var(--fg-2)}
+@media (max-width:860px){
+  .case-top{grid-template-columns:36px 1fr;gap:6px 14px}
+  .ring{grid-column:2;justify-self:start;margin-top:14px}
+  .case-body{margin-left:0}
+  .vs{grid-template-columns:1fr;gap:14px}
+  .vs-arrow{rotate:90deg;width:64px;height:30px;margin:6px 0}
+}
+@media (prefers-reduced-motion:reduce){.nerd summary::before{transition:none}}
 
 /* ── kernel ───────────────────────────────────────────── */
 .term-wrap{position:relative}
@@ -447,18 +450,12 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
   </defs>
 </svg>
 
-<div class="ticker" aria-hidden="true"><div class="ticker-track">
-  <span>run sudo rm -rf /*<b>✱</b>:(){ :|:&amp; };:<b>✱</b>to see the magic<b>✱</b>run sudo rm -rf /*<b>✱</b>:(){ :|:&amp; };:<b>✱</b>to see the magic<b>✱</b>run sudo rm -rf /*<b>✱</b>:(){ :|:&amp; };:<b>✱</b>to see the magic<b>✱</b>run sudo rm -rf /*<b>✱</b>:(){ :|:&amp; };:<b>✱</b>to see the magic<b>✱</b></span>
-  <span>run sudo rm -rf /*<b>✱</b>:(){ :|:&amp; };:<b>✱</b>to see the magic<b>✱</b>run sudo rm -rf /*<b>✱</b>:(){ :|:&amp; };:<b>✱</b>to see the magic<b>✱</b>run sudo rm -rf /*<b>✱</b>:(){ :|:&amp; };:<b>✱</b>to see the magic<b>✱</b>run sudo rm -rf /*<b>✱</b>:(){ :|:&amp; };:<b>✱</b>to see the magic<b>✱</b></span>
-</div></div>
-
 <div class="sheet" id="top">
 
 <header class="nav">
   <a class="brand" href="#top" aria-label="Tetstack, back to top"><svg class="logo" viewBox="0 0 120 192" fill="none" stroke-linecap="square" aria-hidden="true"><g class="lg-ink" fill="none"><path d="M30 40 V6 H8 V112 H30 V54" stroke-width="3.2"/><rect x="8" y="105" width="22" height="7" stroke="none"/><rect x="8" y="6" width="22" height="4" stroke="none"/><path d="M42 70 V6 H72 V112 H42 V82" stroke-width="3.2"/><rect x="42" y="6" width="30" height="6.5" stroke="none"/><rect x="42" y="103" width="30" height="9" stroke="none"/><path d="M102 6 H110 V112 H102 Z" stroke-width="2.6"/><rect x="102" y="106" width="8" height="6" stroke="none"/><path d="M40.2 126.6 C53 125.6 74 125.9 88.4 127 L88.8 141.4 C83.6 141.1 76.6 140.9 70.8 141.6 L71.2 182.8 C66.6 183 61.6 183.2 58 183 L57.4 142 C50.6 141.6 44.6 141.8 40.8 140.8 Z" stroke-width="2.6" fill="none"/></g></svg>Tetstack<i></i></a>
   <nav class="nav-links" aria-label="Sections">
-    <a href="#work" data-sec="work">Work</a>
-    <a href="#designs" data-sec="designs">Designs</a>
+    <a href="#work" data-sec="work">Projects</a>
     <a href="#kernel" data-sec="kernel">Kernel</a>
     <a href="#writing" data-sec="writing">Writing</a>
     <a href="#contact" data-sec="contact" class="keep">Contact</a>
@@ -481,19 +478,18 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
         <span class="ln"><span class="w"><span>P<svg class="star glyph" viewBox="0 0 100 100"><use href="#g-star"/></svg>RT</span></span></span>
         <div class="l-side">
         <i class="sig sig-name"></i>
-        <ol class="toc" start="5">
-          <li><a href="#writing" tabindex="-1">05. Writing</a></li>
-          <li><a href="#record" tabindex="-1">06. Record</a></li>
-          <li><a href="#contact" tabindex="-1">07. Contact</a></li>
+        <ol class="toc" start="4">
+          <li><a href="#writing" tabindex="-1">04. Writing</a></li>
+          <li><a href="#record" tabindex="-1">05. Record</a></li>
+          <li><a href="#contact" tabindex="-1">06. Contact</a></li>
         </ol>
         </div>
       </div>
       <div class="l l2">
         <ol class="toc toc-a">
-          <li><a href="#work" tabindex="-1">01. Work</a></li>
-          <li><a href="#designs" tabindex="-1">02. Designs</a></li>
-          <li><a href="#kernel" tabindex="-1">03. Kernel</a></li>
-          <li><a href="#tools" tabindex="-1">04. Tools</a></li>
+          <li><a href="#work" tabindex="-1">01. Projects</a></li>
+          <li><a href="#kernel" tabindex="-1">02. Kernel</a></li>
+          <li><a href="#tools" tabindex="-1">03. Tools</a></li>
         </ol>
         <span class="ln"><span class="w"><span>F<i class="fo"></i>LIO</span></span></span>
       </div>
@@ -545,48 +541,211 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
 
   <section class="sec wrap" id="work">
     <div class="sh">
-      <div class="sh-n rv"><b>01</b><span class="mono">Work</span></div>
+      <div class="sh-n rv"><b>01</b><span class="mono">Projects</span></div>
       <div>
-        <h2 class="rv">Things I built to see <span class="mk">how they work.</span></h2>
-        <p class="lede rv">Live or on GitHub.</p>
+        <h2 class="rv">Things I built, <span class="mk">in plain words.</span></h2>
+        <p class="lede rv">Every project shows the problem, what changes when my tool is running, and the details if you want them.</p>
       </div>
       <svg class="dd boil rv" viewBox="0 0 96 96" aria-hidden="true"><path pathLength="1" d="M10 70 C26 20 70 10 74 44 C77 70 40 70 46 46 C52 26 86 30 90 60"/><path pathLength="1" d="M80 54 L90 62 L94 48"/></svg>
     </div>
-    <div class="work rv" id="work-list">
-      <div class="row skel"></div><div class="row skel"></div><div class="row skel"></div><div class="row skel"></div>
+
+    <div class="cases">
+
+      <article class="case rv" id="k-sentinel">
+        <header class="case-top">
+          <span class="idx">01.</span>
+          <div><h3>K-Sentinel</h3><span class="sub">a bouncer living inside the Linux kernel</span></div>
+          <div class="ring"><b>&lt;1µs</b><span>per check</span></div>
+        </header>
+        <div class="case-body">
+          <p class="gist">Stops bad programs before they even start.</p>
+          <div class="vs">
+            <div class="before"><span class="tag">without it</span><p>Someone breaks into a Linux server and launches a reverse shell. It just runs, and now they control the machine.</p></div>
+            <svg class="dd vs-arrow" viewBox="0 0 90 40" aria-hidden="true"><path pathLength="1" d="M4 26 C24 8 52 34 80 18"/><path pathLength="1" d="M69 9 L81 18 L71 29"/></svg>
+            <div class="after"><span class="tag">with it</span><p>The kernel checks every program the moment it launches. If it's on the blocklist it gets killed before running a single line.</p></div>
+          </div>
+          <div class="case-foot">
+            <ul class="stack"><li>C++20</li><li>eBPF</li><li>libbpf</li><li>Linux kernel</li></ul>
+            <div class="case-links"><a class="pill" href="https://github.com/PicasoTheDeal/K-Sentinel" target="_blank" rel="noopener noreferrer">source code</a></div>
+          </div>
+          <details class="nerd"><summary>details</summary>
+            <div class="guts tape"><ul>
+              <li>An eBPF program sits on the <code>sys_enter_execve</code> tracepoint, so it fires every single time something tries to run.</li>
+              <li>The file path is copied out with <code>bpf_probe_read_user_str</code>, which means a bad pointer can never crash the kernel.</li>
+              <li>It reads the PID, the UID and the parent process by walking <code>task_struct</code> with CO-RE, so one build works across kernel versions.</li>
+              <li>The blocklist lives in a BPF hash map. The daemon can add or remove entries while everything keeps running.</li>
+              <li>Anything on the list gets a <code>SIGKILL</code> straight from the kernel through <code>bpf_send_signal</code>.</li>
+              <li>Every event reaches the C++20 daemon through a ring buffer, with no copying in between.</li>
+            </ul></div>
+          </details>
+        </div>
+      </article>
+
+      <article class="case rv" id="dsbom">
+        <header class="case-top">
+          <span class="idx">02.</span>
+          <div><h3>dSBOM-engine</h3><span class="sub">the real ingredients list of a running app</span></div>
+          <div class="ring"><b>0</b><span>code injected</span></div>
+        </header>
+        <div class="case-body">
+          <p class="gist">Lists every library an app actually loads, while it runs.</p>
+          <p class="aside"><span class="it">what's an SBOM?</span>It's the list of every library and package inside a piece of software. Teams use it to catch known vulnerabilities, keep up with open source licenses and judge supply chain risk.</p>
+          <div class="vs">
+            <div class="before"><span class="tag">without it</span><p>Most SBOM tools only scan files before the app runs, so libraries that load later never make the list. The ones that do watch at runtime inject code into the app, which can slow it down or crash it.</p></div>
+            <svg class="dd vs-arrow" viewBox="0 0 90 40" aria-hidden="true"><path pathLength="1" d="M4 26 C24 8 52 34 80 18"/><path pathLength="1" d="M69 9 L81 18 L71 29"/></svg>
+            <div class="after"><span class="tag">with it</span><p>dSBOM watches the app from the outside and writes down every library it really loads, each with a SHA-256 fingerprint. The app itself is never touched.</p></div>
+          </div>
+          <div class="case-foot">
+            <ul class="stack"><li>C++20</li><li>ptrace</li><li>OpenSSL</li><li>CycloneDX</li></ul>
+            <div class="case-links">
+              <a class="pill" href="https://github.com/PicasoTheDeal/dSBOM-engine" target="_blank" rel="noopener noreferrer">source code</a>
+              <a class="pill" href="https://logs.tetstack.dev/post?id=dsbom-runtime-vfs-tracing" target="_blank" rel="noopener noreferrer">read the blog post</a>
+            </div>
+          </div>
+          <details class="nerd"><summary>details</summary>
+            <div class="guts tape"><ul>
+              <li>It attaches to the app with <code>ptrace</code> and pauses it at every system call, the same way a debugger would.</li>
+              <li>At each pause it reads <code>execve</code>, <code>mmap</code> and <code>mprotect</code>. That is how it catches libraries opened later with <code>dlopen</code> and memory that flips between writable and executable.</li>
+              <li>For apps inside Docker or Podman it reads files through <code>/proc/[pid]/root</code>, so it never has to step inside the container.</li>
+              <li>Hashing is SHA-256 with zero memory allocations along the way. Each thread keeps one OpenSSL context and reads files in 64 KiB chunks.</li>
+              <li>The result is a CycloneDX 1.5 JSON file that any SBOM tool can open.</li>
+              <li>CodeQL and Trivy scan every push, and debug builds run under ASan and UBSan.</li>
+            </ul></div>
+          </details>
+        </div>
+      </article>
+
+      <article class="case rv" id="aegispqc">
+        <header class="case-top">
+          <span class="idx">03.</span>
+          <div><h3>AegisPQC</h3><span class="sub">encryption built for the quantum era</span></div>
+          <div class="ring"><b>~1ms</b><span>full handshake</span></div>
+        </header>
+        <div class="case-body">
+          <p class="gist">Secure connections that still hold up when quantum computers show up.</p>
+          <p class="aside"><span class="it">why now?</span>People can record encrypted traffic today and decrypt it years later, once quantum computers are strong enough to break it.</p>
+          <div class="vs">
+            <div class="before"><span class="tag">without it</span><p>Today's connections rely on math a big enough quantum computer can break. Anything recorded now could be read later.</p></div>
+            <svg class="dd vs-arrow" viewBox="0 0 90 40" aria-hidden="true"><path pathLength="1" d="M4 26 C24 8 52 34 80 18"/><path pathLength="1" d="M69 9 L81 18 L71 29"/></svg>
+            <div class="after"><span class="tag">with it</span><p>Every connection uses the classic algorithm and NIST's new quantum safe one at the same time. Break one and the other still protects you.</p></div>
+          </div>
+          <div class="case-foot">
+            <ul class="stack"><li>C++20</li><li>ML-KEM</li><li>ML-DSA</li><li>OpenSSL 3.5</li><li>FIPS 140-3</li></ul>
+            <div class="case-links">
+              <a class="pill" href="https://pqc.tetstack.dev" target="_blank" rel="noopener noreferrer">pqc.tetstack.dev</a>
+              <a class="pill" href="https://github.com/PicasoTheDeal/AeigisPQC" target="_blank" rel="noopener noreferrer">source code</a>
+            </div>
+          </div>
+          <details class="nerd"><summary>details</summary>
+            <div class="guts tape"><ul>
+              <li>The key exchange runs X25519 (or P-256 in FIPS mode) and ML-KEM side by side, then mixes both secrets into one.</li>
+              <li>Each side signs the whole handshake with ML-DSA, and only keys pinned ahead of time are trusted. That is what stops a man in the middle.</li>
+              <li>Session keys come out of a TLS 1.3 style schedule, and traffic moves over AES-256-GCM with replay protection.</li>
+              <li>There is no negotiation step, so nobody can talk it down to a weaker setting. Any error ends the session on the spot.</li>
+              <li>FIPS mode routes everything through the OpenSSL FIPS provider for regulated setups.</li>
+              <li>It gets fuzzed with libFuzzer, and every attack found in its own review has a test that has to keep failing.</li>
+            </ul></div>
+          </details>
+        </div>
+      </article>
+
+      <article class="case rv" id="zeroshadow">
+        <header class="case-top">
+          <span class="idx">04.</span>
+          <div><h3>ZeroShadow</h3><span class="sub">a watchdog for hijacked programs</span></div>
+          <div class="ring"><b>every</b><span>instruction checked</span></div>
+        </header>
+        <div class="case-body">
+          <p class="gist">Catches a program the moment it gets hijacked.</p>
+          <div class="vs">
+            <div class="before"><span class="tag">without it</span><p>An exploit takes over a running program and makes it run code it was never supposed to. Nothing notices.</p></div>
+            <svg class="dd vs-arrow" viewBox="0 0 90 40" aria-hidden="true"><path pathLength="1" d="M4 26 C24 8 52 34 80 18"/><path pathLength="1" d="M69 9 L81 18 L71 29"/></svg>
+            <div class="after"><span class="tag">with it</span><p>ZeroShadow follows the program one instruction at a time and flags it the second it runs code from the wrong place. Malware that tries to blind it gets its trick undone.</p></div>
+          </div>
+          <div class="case-foot">
+            <ul class="stack"><li>C++17</li><li>ptrace</li><li>ELF</li><li>x86-64</li></ul>
+            <div class="case-links">
+              <a class="pill" href="https://github.com/PicasoTheDeal/ZeroShadow" target="_blank" rel="noopener noreferrer">source code</a>
+              <a class="pill" href="https://logs.tetstack.dev/post?id=zeroshadow-runtime-cfi-tracker" target="_blank" rel="noopener noreferrer">read the blog post</a>
+            </div>
+          </div>
+          <details class="nerd"><summary>details</summary>
+            <div class="guts tape"><ul>
+              <li>It runs the target one instruction at a time with <code>PTRACE_SINGLESTEP</code>, on every thread.</li>
+              <li>After each step it checks the instruction pointer against the regions in <code>/proc/[pid]/maps</code> that are allowed to hold code.</li>
+              <li>It keeps an eye on <code>mmap</code> and <code>mprotect</code> too, so that map stays right when the program changes its own memory.</li>
+              <li>New threads and child processes get caught before they run their first instruction.</li>
+              <li>Malware sometimes calls <code>rt_sigprocmask</code> to hide from debuggers. ZeroShadow rewrites that request in memory with <code>process_vm_readv</code> and <code>process_vm_writev</code>, so the trick does nothing.</li>
+              <li>You can attach it to something already running or start a program under it from the very beginning.</li>
+            </ul></div>
+          </details>
+        </div>
+      </article>
+
+      <h3 class="fun rv">and two I made for fun</h3>
+
+      <article class="case small rv" id="chaos-engine">
+        <header class="case-top">
+          <span class="idx">05.</span>
+          <div><h3>CHAOS-Engine</h3><span class="sub">a 3D wallpaper nobody else has</span></div>
+          <div class="ring"><b>41</b><span>shape generators</span></div>
+        </header>
+        <div class="case-body">
+          <p class="gist">A live 3D wallpaper for Linux where no two are the same.</p>
+          <p class="aside">Each one grows from a 256 bit seed, so the same seed rebuilds the exact same scene on any PC. Rare ones can be claimed in an online registry that nobody can cheat.</p>
+          <div class="case-foot">
+            <ul class="stack"><li>C++20</li><li>OpenGL 4.3</li><li>KDE Plasma</li><li>Cloudflare D1</li></ul>
+            <div class="case-links">
+              <a class="pill" href="https://chaos-eng.tetstack.dev" target="_blank" rel="noopener noreferrer">chaos-eng.tetstack.dev</a>
+              <a class="pill" href="https://github.com/PicasoTheDeal/CHAOS-Engine" target="_blank" rel="noopener noreferrer">source code</a>
+            </div>
+          </div>
+          <details class="nerd"><summary>details</summary>
+            <div class="guts tape"><ul>
+              <li>It runs as a KDE Plasma wallpaper, a Wayland layer shell surface or on plain X11.</li>
+              <li>Every part of the scene pulls from its own random stream hashed off the seed. That is why the same seed always looks the same.</li>
+              <li>Bloom, duotone, film grain and afterimage effects get layered on at the end.</li>
+              <li>The registry uses commit reveal rolls and server signed tickets, so nobody can keep rerolling for a rare one.</li>
+            </ul></div>
+          </details>
+        </div>
+      </article>
+
+      <article class="case small rv" id="chaos">
+        <header class="case-top">
+          <span class="idx">06.</span>
+          <div><h3>CHAOS</h3><span class="sub">where the wallpaper started</span></div>
+          <div class="ring"><b>10<sup>19</sup></b><span>possible worlds</span></div>
+        </header>
+        <div class="case-body">
+          <p class="gist">One web page that opens a brand new 3D world every time you load it.</p>
+          <div class="case-foot">
+            <ul class="stack"><li>Three.js</li><li>WebGL</li><li>GLSL</li></ul>
+            <div class="case-links">
+              <a class="pill" href="https://chaos.tetstack.dev" target="_blank" rel="noopener noreferrer">chaos.tetstack.dev</a>
+              <a class="pill" href="https://github.com/PicasoTheDeal/CHAOS" target="_blank" rel="noopener noreferrer">source code</a>
+            </div>
+          </div>
+          <details class="nerd"><summary>details</summary>
+            <div class="guts tape"><ul>
+              <li>The seed gets folded with 64-bit FNV-1a and then fed into SplitMix64.</li>
+              <li>Custom vertex and fragment shaders sit on top of Three.js.</li>
+              <li>Gradient noise with a quintic fade curve keeps the warping smooth.</li>
+            </ul></div>
+          </details>
+        </div>
+      </article>
+
     </div>
     <div class="work-foot rv">
-      <button type="button" id="work-more" hidden>Show all</button>
-      <span id="repo-status" class="mono"></span>
-      <a class="ul" href="https://github.com/PicasoTheDeal?tab=repositories" target="_blank" rel="noopener noreferrer">All repositories →</a>
-    </div>
-  </section>
-
-  <section class="sec wrap" id="designs">
-    <div class="sh">
-      <div class="sh-n rv"><b>02</b><span class="mono">Designs</span></div>
-      <div>
-        <h2 class="rv">Side things, made <span class="mk">for no reason.</span></h2>
-        <p class="lede rv">Posters &amp; type stuff.</p>
-      </div>
-      <svg class="dd boil rv" viewBox="0 0 96 96" aria-hidden="true"><path pathLength="1" d="M47 9 C49 30 55 41 84 46 C57 50 50 60 47 86 C44 61 37 52 12 47 C37 43 45 33 47 9 C48 20 46 30 44 36"/><path pathLength="1" d="M80 10 L83 22 M75 17 C79 16 84 16 88 15"/><path pathLength="1" d="M16 74 C20 70 25 71 24 76 C23 81 17 80 18 75"/></svg>
-    </div>
-    <div class="grid" id="plates"></div>
-    <div class="lab">
-      <figure class="rv tape">
-        <div class="frame"><pre id="donut-pre" aria-hidden="true"></pre></div>
-        <figcaption><span>The Donut</span><a class="ul" href="https://github.com/PicasoTheDeal/The-Donut" target="_blank" rel="noopener noreferrer">source ↗</a></figcaption>
-      </figure>
-      <figure class="rv tape">
-        <div class="frame"><button class="play" id="chaos-play" type="button"><b>Run chaos</b></button><iframe data-src="https://chaos.tetstack.dev/" id="chaos-iframe" title="Controlled Chaos" allow="autoplay; fullscreen" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-        <figcaption><span>Chaos</span><a class="ul" href="https://chaos.tetstack.dev/" target="_blank" rel="noopener noreferrer">full screen ↗</a></figcaption>
-      </figure>
+      <span class="mono">6 picked out of 25+ repos</span>
+      <a class="ul" href="https://github.com/PicasoTheDeal?tab=repositories" target="_blank" rel="noopener noreferrer">see all of them on GitHub</a>
     </div>
   </section>
 
   <section class="sec wrap" id="kernel">
     <div class="sh">
-      <div class="sh-n rv"><b>03</b><span class="mono">Kernel</span></div>
+      <div class="sh-n rv"><b>02</b><span class="mono">Kernel</span></div>
       <div>
         <h2 class="rv">A Linux kernel, <span class="mk">in your browser.</span></h2>
         <p class="lede rv">Linux 6.8. Click &amp; type.</p>
@@ -605,7 +764,7 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
 
   <section class="sec wrap" id="tools">
     <div class="sh">
-      <div class="sh-n rv"><b>04</b><span class="mono">Tools</span></div>
+      <div class="sh-n rv"><b>03</b><span class="mono">Tools</span></div>
       <div>
         <h2 class="rv">What I work with, <span class="mk">more or less daily.</span></h2>
       </div>
@@ -615,7 +774,7 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
 
   <section class="sec wrap" id="writing">
     <div class="sh">
-      <div class="sh-n rv"><b>05</b><span class="mono">Writing</span></div>
+      <div class="sh-n rv"><b>04</b><span class="mono">Writing</span></div>
       <div>
         <h2 class="rv">Notes and <span class="mk">research logs.</span></h2>
         <p class="lede rv">More at <a class="ul" href="https://logs.tetstack.dev" target="_blank" rel="noopener noreferrer">logs.tetstack.dev</a></p>
@@ -630,7 +789,7 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
 
   <section class="sec wrap" id="record">
     <div class="sh">
-      <div class="sh-n rv"><b>06</b><span class="mono">Record</span></div>
+      <div class="sh-n rv"><b>05</b><span class="mono">Record</span></div>
       <div>
         <h2 class="rv">Where I've <span class="mk">shown up.</span></h2>
         <p class="lede rv">Short list. Growing.</p>
@@ -656,7 +815,7 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
   </section>
 
   <section class="contact wrap" id="contact">
-    <div class="sh sh-tight"><div class="sh-n rv"><b>07</b><span class="mono">Contact</span></div></div>
+    <div class="sh sh-tight"><div class="sh-n rv"><b>06</b><span class="mono">Contact</span></div></div>
     <svg class="c-burst glyph rv" viewBox="0 0 100 100" aria-hidden="true"><use href="#g-burst"/></svg>
     <h2 class="rv">Want to build <span class="mk">or break</span> something together?</h2>
     <div class="c-row rv">
@@ -692,17 +851,6 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
 
   requestAnimationFrame(function () { requestAnimationFrame(function () { doc.body.classList.add('ready'); }); });
 
-  /* hand-drawn "line boil": reseed the displacement noise a few times a second */
-  (function () {
-    var n = doc.getElementById('boil-n'); if (!n || RM) return;
-    var seed = 1, last = 0;
-    (function tick(t) {
-      if (t - last > 140 && !doc.hidden) { last = t; seed = seed % 4 + 1; n.setAttribute('seed', seed); }
-      requestAnimationFrame(tick);
-    })(0);
-  })();
-
-
   var rvObs = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rvObs.unobserve(e.target); } });
   }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
@@ -716,7 +864,7 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
       navLinks.forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-sec') === e.target.id); });
     });
   }, { rootMargin: '-40% 0px -55% 0px' });
-  ['work', 'designs', 'kernel', 'writing', 'contact'].forEach(function (id) { var el = doc.getElementById(id); if (el) secObs.observe(el); });
+  ['work', 'kernel', 'writing', 'contact'].forEach(function (id) { var el = doc.getElementById(id); if (el) secObs.observe(el); });
 
   var themeBtn = $('#theme'), themeLbl = $('#theme-lbl');
   function applyTheme(light, save) {
@@ -740,134 +888,6 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
   $$('.cert').forEach(function (b) { b.addEventListener('click', function () { openLB(b.getAttribute('data-src'), b.querySelector('img').alt); }); });
 
   (function () {
-  var host = $('#plates'); if (!host) return;
-  var EXTS = ['jpg','jpeg','png','webp','avif'], MAXN = 200, MISSES = 3, BATCH = 8;
-  var ROW = 6, PAD = 18, CACHE = 'tetstack-posters-v2';
-  var items = [], lastW = 0;
-
-  function probe(url) {
-    return new Promise(function (res) {
-      var im = new Image();
-      im.onload = function () { res(im.naturalWidth ? { src: url, w: im.naturalWidth, h: im.naturalHeight } : null); };
-      im.onerror = function () { res(null); };
-      im.src = url;
-    });
-  }
-  function probeIndex(n) {
-    var p = String(n).padStart(2, '0');
-    var names = p === String(n) ? [p] : [p, String(n)];
-    var urls = [];
-    names.forEach(function (nm) { EXTS.forEach(function (e) { urls.push('assets/image-' + nm + '.' + e); }); });
-    return urls.reduce(function (chain, u) {
-      return chain.then(function (hit) { return hit || probe(u); });
-    }, Promise.resolve(null));
-  }
-  function discover() {
-    var found = [], n = 1, miss = 0;
-    return (function batch() {
-      if (miss >= MISSES || n > MAXN) return Promise.resolve(found);
-      var idx = []; while (idx.length < BATCH && n <= MAXN) idx.push(n++);
-      return Promise.all(idx.map(probeIndex)).then(function (rs) {
-        rs.forEach(function (h, k) { if (h) { h.n = idx[k]; found.push(h); miss = 0; } else miss++; });
-        return batch();
-      });
-    })();
-  }
-
-  function build(list) {
-    host.innerHTML = '';
-    items = list.map(function (p) {
-      return { src: p.src, w: p.w, h: p.h, alt: 'Poster ' + p.n, ratio: p.h / p.w,
-               pick: Math.random(), tie: Math.random(), dx: rnd(-10, 10) };
-    });
-    for (var k = items.length - 1; k > 0; k--) {
-      var j = (Math.random() * (k + 1)) | 0, t = items[k]; items[k] = items[j]; items[j] = t;
-    }
-    items.forEach(function (it) {
-      var b = doc.createElement('button'), pic = doc.createElement('span'), img = doc.createElement('img');
-      b.type = 'button'; b.className = 'rv tape';
-      b.style.setProperty('--r',  rnd(-3.5, 3.5).toFixed(2) + 'deg');
-      b.style.setProperty('--tr', rnd(-9, 9).toFixed(1) + 'deg');
-      b.style.setProperty('--dy', rnd(-4, 4).toFixed(0) + 'px');
-      b.style.setProperty('--z',  String(1 + ((Math.random() * 3) | 0)));
-      b.setAttribute('aria-label', 'Open ' + it.alt);
-      pic.className = 'pic';
-      img.src = it.src; img.alt = it.alt; img.loading = 'lazy'; img.draggable = false;
-      img.width = it.w; img.height = it.h;
-      pic.appendChild(img); b.appendChild(pic);
-      b.addEventListener('click', function () { openLB(it.src, it.alt); });
-      host.appendChild(b);
-      it.el = b;
-    });
-    layout();
-    observeRv();
-  }
-
-  function layout() {
-    if (!items.length) return;
-    var W = host.clientWidth; if (!W) return;
-    lastW = W;
-    var cols = W < 640 ? 4 : 12, choices = cols === 12 ? [3,4,4,5] : [2,2,2,4];
-    host.style.setProperty('--cols', cols);
-    var gap = parseFloat(getComputedStyle(host).columnGap) || 0;
-    var colW = (W - gap * (cols - 1)) / cols, MIN = Math.min.apply(null, choices), sky = [];
-    for (var c = 0; c < cols; c++) sky.push(0);
-
-    function lowest(tie) {
-      for (;;) {
-        var low = Math.min.apply(null, sky), x0 = -1, best = null;
-        for (var i = 0; i <= cols; i++) {
-          if (i < cols && sky[i] === low) { if (x0 < 0) x0 = i; }
-          else if (x0 >= 0) {
-            var run = { x: x0, w: i - x0 };
-            if (!best || run.w > best.w || (run.w === best.w && tie > .5)) best = run;
-            x0 = -1;
-          }
-        }
-        if (best.w >= MIN) return best;
-        var l = best.x ? sky[best.x - 1] : Infinity,
-            r = best.x + best.w < cols ? sky[best.x + best.w] : Infinity, to = Math.min(l, r);
-        for (var j = best.x; j < best.x + best.w; j++) sky[j] = to;
-      }
-    }
-
-    items.forEach(function (it) {
-      var best = lowest(it.tie);
-      var fits = choices.filter(function (n) { return n <= best.w && (best.w === n || best.w - n >= MIN); });
-      if (!fits.length) fits = [Math.min(best.w, cols)];
-      var cs = fits[(it.pick * fits.length) | 0];
-      if (it.ratio < 1) cs = Math.max(cs, Math.min(best.w, cols));
-      var x = it.tie > .5 ? best.x : best.x + best.w - cs;
-      var w = colW * cs + gap * (cs - 1);
-      var rows = Math.ceil((w * it.ratio + PAD) / ROW), y = 0;
-      for (var k = x; k < x + cs; k++) if (sky[k] > y) y = sky[k];
-      for (k = x; k < x + cs; k++) sky[k] = y + rows;
-      it.el.style.gridColumn = (x + 1) + ' / span ' + cs;
-      it.el.style.gridRow    = (y + 1) + ' / span ' + rows;
-      var dx = it.dx * (cols === 12 ? 1 : .4);
-      if (x === 0 && x + cs === cols) dx = 0;
-      else if (x === 0) dx = Math.abs(dx);
-      else if (x + cs === cols) dx = -Math.abs(dx);
-      it.el.style.setProperty('--dx', dx.toFixed(0) + 'px');
-    });
-  }
-
-  if ('ResizeObserver' in window)
-    new ResizeObserver(function (es) { if (Math.round(es[0].contentRect.width) !== lastW) layout(); }).observe(host);
-  else window.addEventListener('resize', layout);
-
-  var cached = null;
-  try { cached = JSON.parse(sessionStorage.getItem(CACHE) || 'null'); } catch (e) {}
-  if (cached && cached.length) build(cached);
-
-  discover().then(function (found) {
-    if (!found.length) { if (!cached) host.innerHTML = '<p class="mono">No posters found in assets/.</p>'; return; }
-    try { sessionStorage.setItem(CACHE, JSON.stringify(found)); } catch (e) {}
-    if (!cached || JSON.stringify(cached) !== JSON.stringify(found)) build(found);
-  });
-})();
-
-  (function () {
     var grid = $('#cal-grid'), st = $('#cal-status'), leg = $('#cal-legend');
     leg.innerHTML = '<span>Less</span><i></i><i></i><i></i><i></i><i></i><span>More</span>';
     function show() { requestAnimationFrame(function () { grid.classList.add('in'); }); }
@@ -888,36 +908,6 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
     }).catch(fallback);
   })();
 
-  var donut = $('#donut-pre'), dA = 1, dB = 1, donutOn = false, donutAcc = 0;
-  function donutFrame() {
-    var w = 80, hgt = 22, b = [], z = [];
-    for (var k = 0; k < w * hgt; k++) { b[k] = k % w === w - 1 ? '\n' : ' '; z[k] = 0; }
-    var cA = Math.cos(dA), sA = Math.sin(dA), cB = Math.cos(dB), sB = Math.sin(dB);
-    for (var j = 0; j < 6.28; j += 0.07) {
-      var ct = Math.cos(j), stt = Math.sin(j);
-      for (var i = 0; i < 6.28; i += 0.02) {
-        var sp = Math.sin(i), cp = Math.cos(i), hh = ct + 2, D = 1 / (sp * hh * sA + stt * cA + 5), t = sp * hh * cA - stt * sA;
-        var x = 0 | (40 + 30 * D * (cp * hh * cB - t * sB)), y = 0 | (11 + 15 * D * (cp * hh * sB + t * cB)), o = x + w * y;
-        var N = 0 | (8 * ((stt * sA - sp * ct * cA) * cB - sp * ct * sA - stt * cA - cp * ct * sB));
-        if (y < hgt && y >= 0 && x >= 0 && x < w - 1 && D > z[o]) { z[o] = D; b[o] = '.,-~:;=!*#$@'[N > 0 ? N : 0]; }
-      }
-    }
-    donut.textContent = b.join(''); dA += 0.05; dB += 0.025;
-  }
-  new IntersectionObserver(function (es) { donutOn = es[0].isIntersecting; }).observe(donut);
-  var dPrev = performance.now();
-  (function dLoop(now) {
-    if (donutOn && !RM) { donutAcc += now - dPrev; if (donutAcc > 66) { donutAcc = 0; donutFrame(); } }
-    dPrev = now; requestAnimationFrame(dLoop);
-  })(dPrev);
-  donutFrame();
-
-  var chaos = $('#chaos-iframe'), chaosBtn = $('#chaos-play'), chaosOn = false;
-  function chaosLoad() { if (chaosOn) return; chaosOn = true; chaos.src = chaos.getAttribute('data-src'); chaosBtn.hidden = true; }
-  function chaosUnload() { if (!chaosOn) return; chaosOn = false; chaos.src = 'about:blank'; chaosBtn.hidden = false; }
-  chaosBtn.addEventListener('click', chaosLoad);
-  new IntersectionObserver(function (es) { if (es[0].isIntersecting) { if (!PHONE) chaosLoad(); } else chaosUnload(); }, { rootMargin: '100px' }).observe(chaos);
-
   var TOOLS = [
     { cat: 'Languages', items: ['C', 'C++', 'C#', 'Assembly x86 / arm', 'Python', 'Go', 'Kotlin', 'Rust', 'TypeScript', 'JavaScript', 'Bash'] },
     { cat: 'Offensive & research', items: ['Sliver C2', 'Nmap', 'Burp Suite', 'Metasploit', 'AFL++ fuzzing', 'Ghidra', 'IDA Pro', 'GDB / ptrace', 'Wireshark'] },
@@ -926,100 +916,6 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
   $('#tool-cols').innerHTML = TOOLS.map(function (t) {
     return '<div><h3><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#g-spark" fill="currentColor"/></svg>' + esc(t.cat) + '</h3><ul>' + t.items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul></div>';
   }).join('');
-
-  /* project metadata. Keys are matched case-insensitively against GitHub repo names. */
-  var META = {
-    SAUR: { p: 1, subtitle: 'Security analysis & threat engine', desc: 'Scans files & memory for nasty stuff.' },
-    Plebis: { p: 2.5, subtitle: 'Audience-voted scheduling', desc: 'Your audience votes on what you do, and when.' },
-    'Threat-Matrix': { p: 2, subtitle: 'Serverless edge threat intelligence', desc: 'CVEs, exploits & news in one live feed.' },
-    'dSBOM-engine': { p: 3, subtitle: 'Dynamic runtime SBOM generator', desc: 'Runtime SBOMs, straight from the kernel.' },
-    ZeroShadow: { p: 4, subtitle: 'ELF tracing & instrumentation', desc: 'Hook & trace ELF binaries.' },
-    KASCVE: { p: 5, subtitle: 'Automated security audit', desc: 'Auto-pentests websites.' },
-    'AUR-scanner': { p: 6, subtitle: 'Offline static analysis', desc: 'Offline AUR package scanner.' },
-    KiOS: { p: 7, subtitle: 'Secure Linux architecture', desc: 'A hardened, Arch-based distro.' },
-    'telegram-rlottie-vulnerability': { p: 8, subtitle: 'rlottie media engine fuzzing', desc: 'Fuzzing rlottie with AFL++.' },
-    CHAOS: { p: 10, subtitle: 'Generative 3D art', desc: 'Generative 3D art, live.' },
-    'Engineering-logs': { p: 11, subtitle: 'Engineering blog', desc: 'The blog.' },
-    'The-Donut': { p: 9, subtitle: 'Terminal 3D rendering in C++', desc: 'A spinning ASCII donut in C++.' }
-  };
-  /* canonical live links: these always win over whatever the GitHub "homepage" field says */
-  var LIVE = {
-    Portfolio: 'https://tetstack.dev',
-    CHAOS: 'https://chaos.tetstack.dev',
-    'Engineering-logs': 'https://logs.tetstack.dev',
-    'Threat-Matrix': 'https://threat.tetstack.dev',
-    'Threat-Matrix-apk': 'https://threat.tetstack.dev',
-    Plebis: 'https://plebis.tetstack.dev'
-  };
-  function lower(o) { var r = {}; Object.keys(o).forEach(function (k) { r[k.toLowerCase()] = o[k]; }); return r; }
-  var META_L = lower(META), LIVE_L = lower(LIVE);
-  function metaOf(r) { return META_L[String(r.name).toLowerCase()] || {}; }
-  var EXTRA = [{ name: 'Plebis', html_url: 'https://plebis.tetstack.dev', homepage: 'https://plebis.tetstack.dev', language: 'CF Worker', stargazers_count: 0, forks_count: 0, pushed_at: null, fork: false, extra: true }];
-  var FALLBACK = [{"name":"CHAOS","html_url":"https://github.com/PicasoTheDeal/CHAOS","language":"HTML","description":"Non-repeating, 3D art styles.","homepage":"https://chaos.tetstack.dev/","pushed_at":"2026-12-01T13:59:19Z","stargazers_count":3,"forks_count":0,"fork":false},{"name":"Portfolio","html_url":"https://github.com/PicasoTheDeal/Portfolio","language":"HTML","description":"Just a website about me.","homepage":"https://tetstack.dev/","pushed_at":"2026-11-07T21:19:08Z","stargazers_count":0,"forks_count":0,"fork":false},{"name":"Threat-Matrix","html_url":"https://github.com/PicasoTheDeal/Threat-Matrix","language":"TypeScript","description":"Serverless, edge-native threat intelligence dashboard.","homepage":"https://threat.tetstack.dev/","pushed_at":"2026-11-12T18:42:12Z","stargazers_count":0,"forks_count":0,"fork":false},{"name":"Engineering-logs","html_url":"https://github.com/PicasoTheDeal/Engineering-logs","language":"HTML","description":"Blog","homepage":"https://logs.tetstack.dev/","pushed_at":"2026-11-11T21:24:04Z","stargazers_count":0,"forks_count":0,"fork":false},{"name":"hlinux","html_url":"https://github.com/PicasoTheDeal/hlinux","language":"HTML","description":"custom web-based linux.","homepage":"https://htmlinux.pages.dev/","pushed_at":"2026-09-29T18:07:32Z","stargazers_count":1,"forks_count":0,"fork":false},{"name":"The-Donut","html_url":"https://github.com/PicasoTheDeal/The-Donut","language":"C++","description":"Donut animation using ASCII","homepage":"","pushed_at":"2026-09-25T08:20:59Z","stargazers_count":0,"forks_count":0,"fork":false},{"name":"HTB-Labs","html_url":"https://github.com/PicasoTheDeal/HTB-Labs","language":null,"description":"Hack The Box Labs walkthrough.","homepage":"","pushed_at":"2026-09-24T19:10:37Z","stargazers_count":1,"forks_count":0,"fork":false},{"name":"KiOS","html_url":"https://github.com/PicasoTheDeal/KiOS","language":null,"description":"An Arch-based operating system.","homepage":null,"pushed_at":"2026-09-24T19:09:01Z","stargazers_count":0,"forks_count":0,"fork":false},{"name":"K-Sentinel","html_url":"https://github.com/PicasoTheDeal/K-Sentinel","language":"C++","description":"A high-performance eBPF and C++20 kernel security engine for sub-microsecond process monitoring and execve execution blocking.","homepage":"","pushed_at":"2026-09-01T18:49:41Z","stargazers_count":4,"forks_count":0,"fork":false},{"name":"AUR-scanner","html_url":"https://github.com/PicasoTheDeal/AUR-scanner","language":"Python","description":"Succeeded by SAUR.","homepage":"https://github.com/PicasoTheDeal/SAUR","pushed_at":"2026-08-07T05:33:27Z","stargazers_count":13,"forks_count":2,"fork":false},{"name":"SAUR","html_url":"https://github.com/PicasoTheDeal/SAUR","language":"YARA","description":"A full scanner to make sure your pc is safe from those fishy aur packages.","homepage":"","pushed_at":"2026-08-03T19:13:41Z","stargazers_count":0,"forks_count":0,"fork":false},{"name":"Threat-Matrix-apk","html_url":"https://github.com/PicasoTheDeal/Threat-Matrix-apk","language":"Kotlin","description":"Real-time intelligence interface for tracking threat logs, CVEs, and infrastructure vulnerabilities.","homepage":"https://threat.tetstack.dev","pushed_at":"2026-07-15T18:35:38Z","stargazers_count":2,"forks_count":0,"fork":false},{"name":"dSBOM-engine","html_url":"https://github.com/PicasoTheDeal/dSBOM-engine","language":"C++","description":"A high-performance, low-overhead dynamic runtime SBOM generator for Linux.","homepage":"","pushed_at":"2026-07-03T18:41:07Z","stargazers_count":0,"forks_count":0,"fork":false},{"name":"ZeroShadow","html_url":"https://github.com/PicasoTheDeal/ZeroShadow","language":"C++","description":"ELF binary tracing and instrumentation","homepage":"","pushed_at":"2026-06-25T07:53:35Z","stargazers_count":1,"forks_count":1,"fork":false},{"name":"telegram-rlottie-vulnerability","html_url":"https://github.com/PicasoTheDeal/telegram-rlottie-vulnerability","language":"CMake","description":"Security research and vulnerability discovery in rlottie using AFL++ and AddressSanitizer.","homepage":"","pushed_at":"2026-06-15T02:02:04Z","stargazers_count":0,"forks_count":0,"fork":false},{"name":"KASCVE","html_url":"https://github.com/PicasoTheDeal/KASCVE","language":"Python","description":"Automated attack surface mapper & CVE evaluator.","homepage":"","pushed_at":"2026-06-09T02:56:43Z","stargazers_count":2,"forks_count":0,"fork":false},{"name":"The-Doom","html_url":"https://github.com/PicasoTheDeal/The-Doom","language":null,"description":"A custom computing device for hacking, intercepting radio signals from satellites and more in one device.","homepage":"","pushed_at":"2026-05-19T06:00:05Z","stargazers_count":1,"forks_count":1,"fork":false}];
-  var SHOW = 8;
-  function liveOf(r) {
-    var k = String(r.name).toLowerCase();
-    if (LIVE_L[k]) return LIVE_L[k];
-    var h = (r.homepage || '').trim();
-    return /^https:\/\/[^/]+\.[a-z]{2,}/i.test(h) && !/github\.com/i.test(h) ? h.replace(/\/$/, '') : '';
-  }
-  function ago(d) {
-    var s = Math.floor((Date.now() - d.getTime()) / 1000);
-    if (s < 3600) return Math.max(1, Math.floor(s / 60)) + 'm ago'; if (s < 86400) return Math.floor(s / 3600) + 'h ago';
-    if (s < 2592000) return Math.floor(s / 86400) + 'd ago'; if (s < 31536000) return Math.floor(s / 2592000) + 'mo ago'; return Math.floor(s / 31536000) + 'y ago';
-  }
-  function renderRepos(list, live) {
-    var host = $('#work-list'), seen = {};
-    var own = list.concat(EXTRA).filter(function (r) {
-      var k = String(r.name).toLowerCase();
-      if (r.fork || r.private || k === 'picasothedeal' || seen[k]) return false; seen[k] = 1; return true;
-    });
-    own.sort(function (a, b) {
-      var pa = metaOf(a).p || 99, pb = metaOf(b).p || 99;
-      return pa !== pb ? pa - pb : new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0);
-    });
-    host.innerHTML = own.map(function (r, i) {
-      var m = metaOf(r), lang = r.language || '', url = liveOf(r), host2 = url.replace(/^https?:\/\//, '');
-      var desc = m.desc || r.description || '';
-      var meta = [];
-      if (url) meta.push('<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(host2) + ' ↗</a>');
-      var bits = []; if (lang) bits.push(esc(lang)); if (!r.extra && r.stargazers_count) bits.push('★ ' + r.stargazers_count); if (r.pushed_at) bits.push(ago(new Date(r.pushed_at)));
-      if (bits.length) meta.push('<span>' + bits.join(' · ') + '</span>');
-      return '<article class="row' + (i >= SHOW ? ' more' : '') + '">' +
-        '<span class="idx"><svg class="glyph" viewBox="0 0 100 100" aria-hidden="true"><use href="#g-star"/></svg>' + pad(i + 1) + '.</span>' +
-        '<h3><a href="' + esc(r.extra ? url : r.html_url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.name.replace(/-/g, '‑')) + '</a>' + (m.subtitle ? '<span class="sub">' + esc(m.subtitle) + '</span>' : '') + '</h3>' +
-        '<p>' + esc(desc) + '</p>' +
-        '<div class="meta">' + meta.join('') + '</div></article>';
-    }).join('');
-    var more = $('#work-more');
-    if (own.length > SHOW) { more.hidden = false; more.textContent = 'Show all ' + own.length; }
-    $('#repo-status').textContent = own.length + ' repos';
-  }
-  $('#work-more').addEventListener('click', function () {
-    var w = $('#work-list'), open = w.classList.toggle('open');
-    this.textContent = open ? 'Show less' : 'Show all ' + $$('.row', w).length;
-    if (!open) w.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
-  });
-  function loadRepos() {
-    var KEY = 'tetstack-repos-v7', TTL = 3600000, cached = null;
-    try { cached = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
-    if (cached && cached.d && cached.d.length && Date.now() - cached.t < TTL) { renderRepos(cached.d, true); return; }
-    var all = [];
-    function page(n) {
-      return fetch('https://api.github.com/users/PicasoTheDeal/repos?per_page=100&type=owner&sort=pushed&page=' + n, { headers: { Accept: 'application/vnd.github+json' } })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-        .then(function (d) { if (!Array.isArray(d)) throw new Error('bad'); all = all.concat(d); return d.length === 100 && n < 10 ? page(n + 1) : all; });
-    }
-    page(1).then(function (d) {
-      if (!d.length) throw new Error('empty');
-      var slim = d.map(function (r) { return { name: r.name, html_url: r.html_url, homepage: r.homepage, language: r.language, stargazers_count: r.stargazers_count, forks_count: r.forks_count, pushed_at: r.pushed_at, fork: r.fork, private: r.private, description: r.description }; });
-      try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), d: slim })); } catch (e) {}
-      renderRepos(slim, true);
-    }).catch(function () {
-      if (cached && cached.d && cached.d.length) renderRepos(cached.d, true); else renderRepos(FALLBACK, false);
-    });
-  }
-  loadRepos();
 
   (function loadLogs() {
     var st = $('#blog-telemetry-status'), list = $('#blog-telemetry-list');
