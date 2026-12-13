@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="Tetstack — Kirubel. Security researcher and software engineer in Addis Ababa. Security tools, research and a Linux kernel you can boot in the browser.">
+<meta name="description" content="Tetstack — Kirubel. Security researcher and software engineer in Addis Ababa. Security tools, research notes and live projects.">
 <meta name="theme-color" content="#111111">
 <meta property="og:title" content="Tetstack — Kirubel">
 <meta property="og:description" content="Security researcher and software engineer. I break things to learn them.">
@@ -53,19 +53,19 @@
 /* ── tokens ─────────────────────────────────────────────
    ink edition (dark) on :root, paper edition on html.light */
 :root{
-  --desk:#070707;
-  --bg:#141412;
-  --bg-2:#1b1a17;
-  --fg:#efeadf;
-  --fg-2:rgba(239,234,223,.7);
-  --fg-3:rgba(239,234,223,.46);
-  --line:rgba(239,234,223,.13);
-  --line-2:rgba(239,234,223,.32);
+  --desk:#0b0a08;
+  --bg:#1c1913;
+  --bg-2:#26221a;
+  --fg:#efe5cf;
+  --fg-2:rgba(239,229,207,.72);
+  --fg-3:rgba(239,229,207,.48);
+  --line:rgba(239,229,207,.14);
+  --line-2:rgba(239,229,207,.32);
   --acc:var(--fg);
   --on-acc:var(--bg);
-  --tape:rgba(239,234,223,.16);
-  --img-bg:#1f1e1a;
-  --paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --tape:rgba(214,190,140,.24);
+  --img-bg:#27231b;
+  --paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .88 0 0 0 0 .76 0 0 0 0 .55 0 0 0 .17 0'/%3E%3C/filter%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='1' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .93 0 0 0 0 .82 0 0 0 0 .6 7 0 0 0 -4.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23b)' opacity='.22'/%3E%3C/svg%3E");
   --display:'Unbounded',ui-sans-serif,system-ui,sans-serif;
   --serif:'Gochi Hand','Comic Neue',ui-rounded,system-ui,sans-serif;
   --scrawl:'Caveat','Gochi Hand',ui-rounded,cursive;
@@ -75,19 +75,19 @@
   --wrap:1240px;
   --gut:clamp(18px,4vw,64px);
   --frame:clamp(6px,1.4vw,20px);
-  --l0:rgba(239,234,223,.08);--l1:rgba(239,234,223,.24);--l2:rgba(239,234,223,.46);--l3:rgba(239,234,223,.7);--l4:#efeadf;
+  --l0:rgba(239,229,207,.08);--l1:rgba(239,229,207,.24);--l2:rgba(239,229,207,.46);--l3:rgba(239,229,207,.7);--l4:#efe5cf;
 }
 html.light{
   --desk:#111111;
-  --bg:#f1ede3;
-  --bg-2:#e8e3d6;
+  --bg:#f6edd8;
+  --bg-2:#efe3c8;
   --fg:#121212;
   --fg-2:rgba(18,18,18,.7);
   --fg-3:rgba(18,18,18,.48);
   --line:rgba(18,18,18,.14);
   --line-2:rgba(18,18,18,.34);
-  --tape:rgba(214,203,170,.62);
-  --img-bg:#e3ddcf;
+  --tape:rgba(212,190,140,.55);
+  --img-bg:#ebdfc4;
   --paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --l0:rgba(18,18,18,.07);--l1:rgba(18,18,18,.22);--l2:rgba(18,18,18,.45);--l3:rgba(18,18,18,.7);--l4:#121212;
 }
@@ -128,7 +128,7 @@ img{display:block;max-width:100%}
 
 /* ── desk + sheet ─────────────────────────────────────── */
 .sheet{position:relative;isolation:isolate;margin:var(--frame);background:var(--bg);border-radius:clamp(14px,2vw,30px);overflow:clip;transition:background .5s var(--ease),color .5s var(--ease)}
-.sheet::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:var(--paper);background-size:260px 260px}
+.sheet::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:var(--paper);background-size:220px 220px}
 
 /* ── nav (a pill pinned to the sheet) ─────────────────── */
 .nav{position:sticky;top:18px;z-index:80;display:flex;align-items:center;gap:22px;width:fit-content;max-width:calc(100% - 24px);margin:28px auto 0;padding:7px 8px 7px 16px;border:1.5px solid var(--fg);border-radius:999px;background:var(--bg);box-shadow:0 8px 28px -18px rgba(0,0,0,.6);transition:background .5s var(--ease)}
@@ -177,8 +177,11 @@ img{display:block;max-width:100%}
 .ready .word .l2 .w>span{transition-delay:.1s}
 .star{display:inline-block;width:.78em;height:.78em;margin:0 .02em;vertical-align:baseline}
 @keyframes spin{to{transform:rotate(1turn)}}
+.word .star{animation:spin 22s linear infinite}
+.word .star:hover{animation-duration:2.4s}
 @media (prefers-reduced-motion:reduce){.star{animation:none}}
 .fo{position:relative;display:inline-block;width:.76em;height:.76em;margin:0 .02em;border-radius:50%;border:.15em solid var(--fg);background:var(--bg);overflow:hidden}
+.fo{background:transparent}
 .fo::after{content:"";position:absolute;inset:0;background:var(--fg);-webkit-mask:url(assets/face-ink.png) 92% 56%/150% auto no-repeat;mask:url(assets/face-ink.png) 92% 56%/150% auto no-repeat}
 .toc{list-style:none;font-family:var(--mono);font-size:clamp(10.5px,.95vw,12.5px);line-height:1.75;letter-spacing:.01em;color:var(--fg-2);padding-bottom:.6em;flex:none}
 .toc a{position:relative;transition:color .25s}
@@ -306,16 +309,10 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
 /* ── projects: case files ─────────────────────────────── */
 .cases{border-top:1.5px solid var(--fg)}
 .case{padding:clamp(36px,5vw,64px) 0;border-bottom:1px solid var(--line-2)}
-.case-top{display:grid;grid-template-columns:56px 1fr auto;gap:24px;align-items:start}
+.case-top{display:grid;grid-template-columns:56px 1fr;gap:24px;align-items:start}
 .case .idx{font-family:var(--mono);font-size:12px;color:var(--fg-2);padding-top:.9em}
 .case h3{font-family:var(--display);font-weight:600;font-size:clamp(26px,3.4vw,46px);letter-spacing:-.04em;line-height:1;text-transform:uppercase}
 .case .sub{display:block;margin-top:8px;font-family:var(--scrawl);font-weight:700;font-size:clamp(20px,1.8vw,25px);line-height:1.1;color:var(--fg-2)}
-.ring{position:relative;display:grid;place-items:center;gap:2px;min-width:132px;padding:18px 22px;text-align:center;rotate:-5deg;margin-right:6px}
-.ring::before,.ring::after{content:"";position:absolute;inset:0;border:2px solid var(--fg);border-radius:50%}
-.ring::after{inset:5px -7px -3px 4px;rotate:8deg;opacity:.5}
-.ring b{font-family:var(--scrawl);font-weight:700;font-size:clamp(28px,2.6vw,38px);line-height:.95}
-.ring sup{font-size:.55em}
-.ring span{font-family:var(--scrawl);font-weight:600;font-size:17px;line-height:1;color:var(--fg-2)}
 .case-body{margin-left:80px}
 .gist{font-family:var(--serif);font-size:clamp(26px,2.8vw,40px);line-height:1.1;max-width:24ch;margin-top:clamp(16px,2.2vw,26px)}
 .aside{margin-top:16px;max-width:64ch;color:var(--fg-2);font-size:15.5px;line-height:1.6}
@@ -351,69 +348,79 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
 .work-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:22px;font-size:13.5px;color:var(--fg-2)}
 @media (max-width:860px){
   .case-top{grid-template-columns:36px 1fr;gap:6px 14px}
-  .ring{grid-column:2;justify-self:start;margin-top:14px}
-  .case-body{margin-left:0}
+    .case-body{margin-left:0}
   .vs{grid-template-columns:1fr;gap:14px}
   .vs-arrow{rotate:90deg;width:64px;height:30px;margin:6px 0}
 }
 @media (prefers-reduced-motion:reduce){.nerd summary::before{transition:none}}
 
-/* ── kernel ───────────────────────────────────────────── */
-.term-wrap{position:relative}
-.term{position:relative;border-radius:10px;overflow:hidden;background:#0b0b0a;border:1.5px solid var(--fg)}
-.term-wrap.tape::before{left:12%;rotate:-6deg}
-.term-wrap.tape::after{content:"";position:absolute;z-index:3;top:-11px;right:9%;width:88px;height:24px;rotate:4deg;background:var(--tape);clip-path:polygon(2% 0,98% 4%,100% 30%,97% 60%,100% 100%,3% 96%,0 70%,3% 40%)}
-.term-bar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid rgba(239,234,223,.1);font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:rgba(239,234,223,.5)}
-.term-bar button{color:rgba(239,234,223,.6);transition:color .3s}.term-bar button:hover{color:#efeadf}
-.term-screen{position:relative;height:min(520px,62vh);padding:14px}
-.term-screen .xterm{height:100%}
-.term-screen .xterm-viewport{background:transparent!important}
-#v86-hidden-screen{display:none}
-.term-boot{position:absolute;inset:0;display:grid;place-content:center;gap:14px;text-align:center;color:rgba(239,234,223,.55);font-size:14px}
-.term-boot button{justify-self:center;color:#efeadf;border:1.5px solid rgba(239,234,223,.4);border-radius:999px;padding:9px 20px;font-size:13px;transition:background .3s,color .3s}
-.term-boot button:hover{background:#efeadf;border-color:#efeadf;color:#111}
-.is-phone .term-boot button{display:none}
-.term-note{position:absolute;right:clamp(4px,3vw,40px);bottom:-58px;display:flex;align-items:flex-end;gap:6px;font-family:var(--scrawl);font-style:normal;font-weight:700;font-size:20px;color:var(--fg-2);rotate:-3deg}
-.term-note svg{width:54px;height:46px;margin-bottom:18px}
-@media (max-width:720px){.term-note{position:static;margin-top:14px;rotate:0deg}}
+/* ── live previews ─────────────────────────────────────── */
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,4vw,60px);padding:clamp(28px,3.4vw,40px) 0 clamp(10px,2vw,20px)}
+.shot-img{position:relative;display:block;margin-bottom:22px;border:2px solid var(--fg);border-radius:8px;box-shadow:4px 5px 0 var(--fg);background:var(--img-bg);rotate:-.8deg;transition:rotate .5s var(--ease)}
+.shot:nth-child(2n) .shot-img{rotate:.7deg;--tr:5deg}
+.shot:nth-child(3) .shot-img{rotate:.5deg}
+.shot:nth-child(4) .shot-img{rotate:-.6deg}
+.shot-img:hover{rotate:0deg}
+.shot-img img{width:100%;height:auto;aspect-ratio:792/495;object-fit:cover;border-radius:6px}
+.shot h3{font-family:var(--display);font-weight:600;font-size:clamp(22px,2.4vw,32px);letter-spacing:-.04em;line-height:1;text-transform:uppercase}
+.shot .sub{display:block;margin-top:6px;font-family:var(--scrawl);font-weight:700;font-size:clamp(20px,1.7vw,23px);line-height:1.1;color:var(--fg-2)}
+.shot p{margin:12px 0 16px;font-size:15.5px;line-height:1.6;color:var(--fg-2);max-width:56ch}
+.shot .stack{margin-bottom:14px}
+.peek{position:relative;max-width:820px;margin-top:clamp(24px,3vw,34px);--tr:-3deg}
+.peek .frame{position:relative;aspect-ratio:16/10;overflow:hidden;border:2px solid var(--fg);border-radius:8px;box-shadow:4px 5px 0 var(--fg);background:#0b0a08}
+.peek iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.peek .play[hidden]{display:none}
+.peek .play{position:absolute;inset:0;z-index:1;display:grid;place-items:center;background:#0b0a08;color:#efe5cf}
+.peek .play b{font-family:var(--scrawl);font-weight:700;font-size:24px;border:2px solid rgba(239,229,207,.6);border-radius:var(--wob2);padding:6px 22px 8px;transition:background .3s,color .3s}
+.peek .play:hover b{background:#efe5cf;color:#111}
+.peek figcaption{margin-top:12px;font-family:var(--scrawl);font-weight:700;font-size:20px;color:var(--fg-2);rotate:-1deg;width:fit-content}
+@media (max-width:860px){.shots{grid-template-columns:1fr}}
 
-/* ── tools ────────────────────────────────────────────── */
-.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3vw,48px)}
-.cols>div{border-top:1.5px solid var(--fg);padding-top:18px}
-.cols h3{display:flex;align-items:center;gap:10px;font-family:var(--scrawl);font-weight:700;font-style:normal;font-size:clamp(26px,2.4vw,34px);line-height:1;margin-bottom:18px}
-.cols h3 svg{width:18px;height:18px;flex:none}
-.cols ul{list-style:none;display:flex;flex-wrap:wrap;gap:0;font-size:16px;color:var(--fg-2)}
-.cols li{padding:2px 0;transition:color .3s}
-.cols li:not(:last-child)::after{content:"/";margin:0 .5em;color:var(--fg-3)}
-.cols li:hover{color:var(--fg)}
-@media (max-width:720px){.cols{grid-template-columns:1fr}}
+/* ── tools: four taped cards ──────────────────────────── */
+.tools-key{display:flex;align-items:center;gap:10px;margin:-14px 0 30px;font-family:var(--scrawl);font-weight:700;font-size:21px;color:var(--fg-2)}
+.tools-key .chip{pointer-events:none}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,3.6vw,52px) clamp(24px,3vw,44px)}
+.tcard{position:relative;--tr:-3deg;padding:30px clamp(20px,2.4vw,30px) 24px;background:var(--bg-2);border:2px solid var(--fg);border-radius:var(--wob);box-shadow:3px 4px 0 var(--fg);rotate:-.5deg}
+.tcard:nth-child(2n){rotate:.6deg;--tr:4deg;border-radius:var(--wob2)}
+.tcard h3{display:flex;align-items:center;gap:10px;font-family:var(--scrawl);font-weight:700;font-size:clamp(28px,2.4vw,34px);line-height:1}
+.tcard h3 svg{width:18px;height:18px;flex:none}
+.tcard p{margin:6px 0 18px;font-size:14.5px;color:var(--fg-2)}
+.tcard ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-block;padding:4px 12px 5px;border:1.5px solid var(--fg);border-radius:var(--wob2);font-size:14.5px;line-height:1.3;background:var(--bg)}
+.chip.on{background:var(--fg);color:var(--bg)}
+@media (max-width:760px){.cols{grid-template-columns:1fr}.tcard,.tcard:nth-child(2n){rotate:0deg}.tools-key{margin-top:-6px;font-size:19px}}
 
-/* ── writing ──────────────────────────────────────────── */
-.posts{border-top:1.5px solid var(--fg)}
-.post{display:grid;grid-template-columns:110px 1fr auto;gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line-2);transition:opacity .35s,padding .45s var(--ease)}
-.posts:hover .post{opacity:.42}.posts .post:hover{opacity:1;padding-left:10px}
-.post .d{font-family:var(--mono);font-size:11.5px;color:var(--fg-3)}
-.post b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(22px,2vw,28px);line-height:1.1;letter-spacing:-.01em}
-.post small{display:block;margin-top:6px;font-size:14px;color:var(--fg-2);max-width:70ch}
-.post .c{font-family:var(--mono);font-size:11px;color:var(--fg-2);border:1.5px solid var(--line-2);border-radius:999px;padding:3px 10px;white-space:nowrap}
+/* ── writing: notes pinned as cards ───────────────────── */
+.post-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,2.6vw,34px);padding-top:6px}
+.post-grid[hidden]{display:none}
+.post{position:relative;display:flex;flex-direction:column;gap:8px;padding:22px 22px 20px;background:var(--bg-2);border:2px solid var(--fg);border-radius:var(--wob2);box-shadow:3px 4px 0 var(--fg);rotate:-.6deg;transition:rotate .4s var(--ease),translate .4s var(--ease)}
+.post:nth-child(3n+2){rotate:.5deg;border-radius:var(--wob)}
+.post:nth-child(3n){rotate:-.2deg}
+.post:hover{rotate:0deg;translate:0 -3px}
+.post .d{font-family:var(--scrawl);font-weight:700;font-size:19px;line-height:1;color:var(--fg-2)}
+.post b{font-family:var(--serif);font-weight:400;font-size:clamp(22px,1.9vw,27px);line-height:1.1}
+.post small{font-size:14px;line-height:1.55;color:var(--fg-2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.post .c{margin-top:auto;align-self:flex-start;font-family:var(--mono);font-size:11px;padding:3px 10px;border:1.5px solid var(--line-2);border-radius:var(--wob2)}
+.post small+.c{margin-top:auto}
 .post-status{padding:20px 0;font-size:14px;color:var(--fg-3)}
-@media (max-width:720px){.post{grid-template-columns:1fr;gap:6px}.post .c{justify-self:start}.posts .post:hover{padding-left:0}}
+@media (max-width:980px){.post-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.post-grid{grid-template-columns:1fr}.post,.post:nth-child(3n+2),.post:nth-child(3n){rotate:0deg}}
 
-/* ── record ───────────────────────────────────────────── */
-.rec{border-top:1.5px solid var(--fg)}
-.rec article{display:grid;grid-template-columns:200px 1fr 220px;gap:24px;align-items:start;padding:30px 0;border-bottom:1px solid var(--line-2)}
-.rec .k{font-family:var(--mono);font-size:12px;color:var(--fg-2);line-height:1.5}
-.rec h3{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.2vw,32px);line-height:1.05;letter-spacing:-.01em;margin-bottom:8px}
-.rec p{font-size:15px;color:var(--fg-2);max-width:60ch}
-.cert{position:relative;display:block;width:100%;rotate:var(--r,2deg);transition:rotate .5s var(--ease),scale .5s var(--ease)}
-.cert:hover{rotate:0deg;scale:1.04}
-.lost{display:grid;place-items:center;aspect-ratio:1282/886;border:2px dashed var(--line-2);border-radius:4px;rotate:-2deg}
-.lost span{font-family:var(--scrawl);font-weight:700;font-size:30px;color:var(--fg-2);rotate:-6deg}
-@media (max-width:860px){.lost{max-width:300px;margin-top:10px}}
-.cert-a{--r:2.5deg;--tr:-5deg}.cert-b{--r:-2deg;--tr:4deg}
+/* ── record: certificates pinned in a row ─────────────── */
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3.4vw,52px);padding-top:18px}
+.pin .cert,.pin .lost{width:100%;margin-bottom:24px}
+.pin .cert img{aspect-ratio:1282/886;object-fit:cover}
+.pin .k{display:block;font-family:var(--scrawl);font-weight:700;font-size:21px;line-height:1.1;color:var(--fg-2)}
+.pin h3{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.1vw,30px);line-height:1.08;margin:4px 0 8px}
+.pin p{font-size:15px;color:var(--fg-2)}
+.cert{position:relative;display:block;rotate:var(--r,2deg);transition:rotate .5s var(--ease),scale .5s var(--ease)}
+.cert:hover{rotate:0deg;scale:1.03}
+.cert-a{--r:2deg;--tr:-5deg}.cert-b{--r:-1.8deg;--tr:4deg}
 .cert img{width:100%;height:auto;border-radius:3px;box-shadow:0 14px 26px -18px rgba(0,0,0,.6)}
 .cert::before{width:64px;height:20px;top:-9px}
-@media (max-width:860px){.rec article{grid-template-columns:1fr;gap:10px}.cert{max-width:300px;margin-top:10px}}
+.lost{display:grid;place-items:center;aspect-ratio:1282/886;border:2px dashed var(--line-2);border-radius:4px;rotate:1.5deg}
+.lost span{font-family:var(--scrawl);font-weight:700;font-size:30px;color:var(--fg-2);rotate:-6deg}
+@media (max-width:860px){.board{grid-template-columns:1fr}.pin .cert,.pin .lost{max-width:380px}}
 
 /* ── contact ──────────────────────────────────────────── */
 .contact{position:relative;padding:clamp(110px,15vw,210px) 0 0}
@@ -456,7 +463,6 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
   <a class="brand" href="#top" aria-label="Tetstack, back to top"><svg class="logo" viewBox="0 0 120 192" fill="none" stroke-linecap="square" aria-hidden="true"><g class="lg-ink" fill="none"><path d="M30 40 V6 H8 V112 H30 V54" stroke-width="3.2"/><rect x="8" y="105" width="22" height="7" stroke="none"/><rect x="8" y="6" width="22" height="4" stroke="none"/><path d="M42 70 V6 H72 V112 H42 V82" stroke-width="3.2"/><rect x="42" y="6" width="30" height="6.5" stroke="none"/><rect x="42" y="103" width="30" height="9" stroke="none"/><path d="M102 6 H110 V112 H102 Z" stroke-width="2.6"/><rect x="102" y="106" width="8" height="6" stroke="none"/><path d="M40.2 126.6 C53 125.6 74 125.9 88.4 127 L88.8 141.4 C83.6 141.1 76.6 140.9 70.8 141.6 L71.2 182.8 C66.6 183 61.6 183.2 58 183 L57.4 142 C50.6 141.6 44.6 141.8 40.8 140.8 Z" stroke-width="2.6" fill="none"/></g></svg>Tetstack<i></i></a>
   <nav class="nav-links" aria-label="Sections">
     <a href="#work" data-sec="work">Projects</a>
-    <a href="#kernel" data-sec="kernel">Kernel</a>
     <a href="#writing" data-sec="writing">Writing</a>
     <a href="#contact" data-sec="contact" class="keep">Contact</a>
     <button type="button" id="theme" aria-pressed="false" aria-label="Switch to the dark edition"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#g-spark" fill="currentColor"/></svg><span id="theme-lbl">Ink</span></button>
@@ -478,18 +484,17 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
         <span class="ln"><span class="w"><span>P<svg class="star glyph" viewBox="0 0 100 100"><use href="#g-star"/></svg>RT</span></span></span>
         <div class="l-side">
         <i class="sig sig-name"></i>
-        <ol class="toc" start="4">
-          <li><a href="#writing" tabindex="-1">04. Writing</a></li>
-          <li><a href="#record" tabindex="-1">05. Record</a></li>
-          <li><a href="#contact" tabindex="-1">06. Contact</a></li>
+        <ol class="toc" start="3">
+          <li><a href="#writing" tabindex="-1">03. Writing</a></li>
+          <li><a href="#record" tabindex="-1">04. Record</a></li>
+          <li><a href="#contact" tabindex="-1">05. Contact</a></li>
         </ol>
         </div>
       </div>
       <div class="l l2">
         <ol class="toc toc-a">
           <li><a href="#work" tabindex="-1">01. Projects</a></li>
-          <li><a href="#kernel" tabindex="-1">02. Kernel</a></li>
-          <li><a href="#tools" tabindex="-1">03. Tools</a></li>
+          <li><a href="#tools" tabindex="-1">02. Tools</a></li>
         </ol>
         <span class="ln"><span class="w"><span>F<i class="fo"></i>LIO</span></span></span>
       </div>
@@ -499,7 +504,7 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
       <svg class="scrib dd boil" viewBox="0 0 70 78" aria-hidden="true"><path pathLength="1" d="M8 70 C2 40 30 30 34 50 C38 70 10 64 18 38 C26 12 60 14 54 42 C50 60 36 52 44 30 C50 14 66 8 66 4"/></svg>
       <div class="cf-b"><span class="oval">kt.</span></div>
       <div class="cf-c"><svg class="dd boil" viewBox="0 0 46 30" aria-hidden="true"><path pathLength="1" d="M2 28 L8 6 L15 22 L22 2 L29 20 L36 4 L44 26"/></svg><b>_2026</b></div>
-      <div class="cf-d"><a class="mono ul" href="mailto:picasothedeal.com@gmail.com">↘ picasothedeal.com@gmail.com</a><a class="pill" href="#intro">Kirubel_Tetstack</a></div>
+      <div class="cf-d"><a class="mono ul" href="mailto:chat@tetstack.dev">↘ chat@tetstack.dev</a><a class="pill" href="#intro">Kirubel_Tetstack</a></div>
     </div>
     <a class="vert" href="https://github.com/PicasoTheDeal" target="_blank" rel="noopener noreferrer">github.com/PicasoTheDeal</a>
   </section>
@@ -521,7 +526,7 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
           <div class="links">
             <a class="pill" href="https://github.com/PicasoTheDeal" target="_blank" rel="noopener noreferrer">github ↗</a>
             <a class="pill" href="assets/CV.pdf" target="_blank">cv.pdf</a>
-            <a class="pill" href="mailto:picasothedeal.com@gmail.com">email</a>
+            <a class="pill" href="mailto:chat@tetstack.dev">email</a>
           </div>
         </div>
         <figure class="kid tape rv">
@@ -555,7 +560,6 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
         <header class="case-top">
           <span class="idx">01.</span>
           <div><h3>K-Sentinel</h3><span class="sub">a bouncer living inside the Linux kernel</span></div>
-          <div class="ring"><b>&lt;1µs</b><span>per check</span></div>
         </header>
         <div class="case-body">
           <p class="gist">Stops bad programs before they even start.</p>
@@ -585,7 +589,6 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
         <header class="case-top">
           <span class="idx">02.</span>
           <div><h3>dSBOM-engine</h3><span class="sub">the real ingredients list of a running app</span></div>
-          <div class="ring"><b>0</b><span>code injected</span></div>
         </header>
         <div class="case-body">
           <p class="gist">Lists every library an app actually loads, while it runs.</p>
@@ -619,7 +622,6 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
         <header class="case-top">
           <span class="idx">03.</span>
           <div><h3>AegisPQC</h3><span class="sub">encryption built for the quantum era</span></div>
-          <div class="ring"><b>~1ms</b><span>full handshake</span></div>
         </header>
         <div class="case-body">
           <p class="gist">Secure connections that still hold up when quantum computers show up.</p>
@@ -653,7 +655,6 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
         <header class="case-top">
           <span class="idx">04.</span>
           <div><h3>ZeroShadow</h3><span class="sub">a watchdog for hijacked programs</span></div>
-          <div class="ring"><b>every</b><span>instruction checked</span></div>
         </header>
         <div class="case-body">
           <p class="gist">Catches a program the moment it gets hijacked.</p>
@@ -682,13 +683,48 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
         </div>
       </article>
 
+      <h3 class="fun rv">live on the web</h3>
+      <div class="shots">
+        <article class="shot rv" id="threat-matrix">
+          <a class="shot-img tape" href="https://threat.tetstack.dev" target="_blank" rel="noopener noreferrer" aria-label="Open Threat-Matrix"><img src="assets/previews/threat-matrix.jpg" alt="Threat-Matrix feed listing the newest CVEs with severity and age" width="792" height="495" loading="lazy"></a>
+          <h3>Threat-Matrix</h3>
+          <span class="sub">every new threat on one page</span>
+          <p>Exploited bugs, fresh CVEs, ransomware claims and security news, pulled into one live feed that refreshes every few minutes. Reports about the same CVE get folded into a single entry.</p>
+          <ul class="stack"><li>TypeScript</li><li>JavaScript</li><li>CSS</li><li>Kotlin</li><li>React</li><li>Cloudflare Workers</li><li>D1</li></ul>
+          <div class="case-links">
+            <a class="pill" href="https://threat.tetstack.dev" target="_blank" rel="noopener noreferrer">threat.tetstack.dev</a>
+            <a class="pill" href="https://github.com/PicasoTheDeal/Threat-Matrix" target="_blank" rel="noopener noreferrer">source code</a>
+          </div>
+        </article>
+        <article class="shot rv" id="plebis">
+          <a class="shot-img tape" href="https://plebis.tetstack.dev" target="_blank" rel="noopener noreferrer" aria-label="Open Plebis"><img src="assets/previews/plebis.jpg" alt="Plebis home page, let your audience plan your schedule" width="792" height="495" loading="lazy"></a>
+          <h3>Plebis</h3>
+          <span class="sub">let your audience plan your week</span>
+          <p>Mark when you're free, add the things you could do and share one link. Your audience drags activities into the slots they want, and the most votes win.</p>
+          <ul class="stack"><li>TypeScript</li><li>Svelte</li><li>SvelteKit</li><li>Tailwind CSS</li><li>Cloudflare Workers</li><li>D1</li><li>Drizzle ORM</li></ul>
+          <div class="case-links">
+            <a class="pill" href="https://plebis.tetstack.dev" target="_blank" rel="noopener noreferrer">plebis.tetstack.dev</a>
+          </div>
+        </article>
+        <article class="shot rv" id="hlinux">
+          <a class="shot-img tape" href="https://hlinux.tetstack.dev" target="_blank" rel="noopener noreferrer" aria-label="Open hlinux"><img src="assets/previews/hlinux.jpg" alt="hlinux page, a real Linux kernel in your browser" width="792" height="495" loading="lazy"></a>
+          <h3>hlinux</h3>
+          <span class="sub">a Linux kernel in a browser tab</span>
+          <p>Boots a small Linux system straight inside the browser through v86 and WebAssembly. No servers involved, everything runs on the visitor's own machine.</p>
+          <ul class="stack"><li>HTML</li><li>JavaScript</li><li>v86</li><li>WebAssembly</li><li>BusyBox</li></ul>
+          <div class="case-links">
+            <a class="pill" href="https://hlinux.tetstack.dev" target="_blank" rel="noopener noreferrer">hlinux.tetstack.dev</a>
+            <a class="pill" href="https://github.com/PicasoTheDeal/hlinux" target="_blank" rel="noopener noreferrer">source code</a>
+          </div>
+        </article>
+      </div>
+
       <h3 class="fun rv">and two I made for fun</h3>
 
       <article class="case small rv" id="chaos-engine">
         <header class="case-top">
           <span class="idx">05.</span>
           <div><h3>CHAOS-Engine</h3><span class="sub">a 3D wallpaper nobody else has</span></div>
-          <div class="ring"><b>41</b><span>shape generators</span></div>
         </header>
         <div class="case-body">
           <p class="gist">A live 3D wallpaper for Linux where no two are the same.</p>
@@ -715,10 +751,13 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
         <header class="case-top">
           <span class="idx">06.</span>
           <div><h3>CHAOS</h3><span class="sub">where the wallpaper started</span></div>
-          <div class="ring"><b>10<sup>19</sup></b><span>possible worlds</span></div>
         </header>
         <div class="case-body">
           <p class="gist">One web page that opens a brand new 3D world every time you load it.</p>
+          <figure class="peek tape">
+            <div class="frame"><button class="play" id="chaos-play" type="button"><b>run chaos</b></button><iframe data-src="https://chaos.tetstack.dev/" id="chaos-iframe" title="CHAOS, live" allow="autoplay; fullscreen" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+            <figcaption>running live, reload it for a new world</figcaption>
+          </figure>
           <div class="case-foot">
             <ul class="stack"><li>Three.js</li><li>WebGL</li><li>GLSL</li></ul>
             <div class="case-links">
@@ -738,43 +777,25 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
 
     </div>
     <div class="work-foot rv">
-      <span class="mono">6 picked out of 25+ repos</span>
+      <span class="mono">picked out of 25+ repos</span>
       <a class="ul" href="https://github.com/PicasoTheDeal?tab=repositories" target="_blank" rel="noopener noreferrer">see all of them on GitHub</a>
-    </div>
-  </section>
-
-  <section class="sec wrap" id="kernel">
-    <div class="sh">
-      <div class="sh-n rv"><b>02</b><span class="mono">Kernel</span></div>
-      <div>
-        <h2 class="rv">A Linux kernel, <span class="mk">in your browser.</span></h2>
-        <p class="lede rv">Linux 6.8. Click &amp; type.</p>
-      </div>
-      <svg class="dd boil rv" viewBox="0 0 96 96" aria-hidden="true"><path pathLength="1" d="M15 23 C32 19 60 21 83 20 C86 36 84 55 85 73 C62 76 36 74 13 75 C11 58 14 40 15 23 C30 22 50 24 70 23 M14 31 C38 30 60 33 84 30"/><path pathLength="1" d="M27 44 L40 52 L26 61"/><path pathLength="1" d="M46 63 C52 61 58 64 66 62 M88 12 L92 7 M84 9 L86 4"/></svg>
-    </div>
-    <div class="term-wrap tape rv">
-      <div class="term" id="gh-terminal">
-        <div class="term-bar"><span id="v86-status">idle</span><span><span id="focus-indicator">click to type</span> &nbsp;·&nbsp; <button type="button" id="term-copy-btn" title="Copy selection, or the whole buffer">copy</button></span></div>
-        <div class="term-screen" id="v86-screen"><div class="term-boot" id="term-boot"><span>Kernel not running</span><button id="boot-btn" type="button">Boot</button></div></div>
-        <div id="v86-hidden-screen"></div>
-      </div>
-      <div class="term-note"><svg class="dd" viewBox="0 0 54 46" aria-hidden="true"><path pathLength="1" d="M50 42 C30 40 14 30 10 6"/><path pathLength="1" d="M2 16 L10 4 L18 15"/></svg>it boots.</div>
     </div>
   </section>
 
   <section class="sec wrap" id="tools">
     <div class="sh">
-      <div class="sh-n rv"><b>03</b><span class="mono">Tools</span></div>
+      <div class="sh-n rv"><b>02</b><span class="mono">Tools</span></div>
       <div>
         <h2 class="rv">What I work with, <span class="mk">more or less daily.</span></h2>
       </div>
     </div>
+    <p class="tools-key rv"><span class="chip on">filled</span>means I used it in the projects above</p>
     <div class="cols rv" id="tool-cols"></div>
   </section>
 
   <section class="sec wrap" id="writing">
     <div class="sh">
-      <div class="sh-n rv"><b>04</b><span class="mono">Writing</span></div>
+      <div class="sh-n rv"><b>03</b><span class="mono">Writing</span></div>
       <div>
         <h2 class="rv">Notes and <span class="mk">research logs.</span></h2>
         <p class="lede rv">More at <a class="ul" href="https://logs.tetstack.dev" target="_blank" rel="noopener noreferrer">logs.tetstack.dev</a></p>
@@ -782,44 +803,47 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
       <svg class="dd boil rv" viewBox="0 0 96 96" aria-hidden="true"><path pathLength="1" d="M23 72 C38 54 54 37 69 20 C72 16 78 17 81 21 C84 25 83 29 80 32 C64 49 48 66 32 82 L18 88 L23 72 C26 74 29 78 32 82"/><path pathLength="1" d="M63 26 C67 27 72 32 74 37 M20 80 L24 84"/><path pathLength="1" d="M6 52 C12 47 16 54 22 49 M8 63 C14 58 18 65 24 60"/></svg>
     </div>
     <div class="posts rv">
-      <div id="blog-telemetry-status" class="post-status">Loading posts…</div>
-      <div id="blog-telemetry-list" hidden></div>
+      <div id="blog-telemetry-status" class="post-status">Loading posts</div>
+      <div id="blog-telemetry-list" class="post-grid" hidden></div>
     </div>
   </section>
 
   <section class="sec wrap" id="record">
     <div class="sh">
-      <div class="sh-n rv"><b>05</b><span class="mono">Record</span></div>
+      <div class="sh-n rv"><b>04</b><span class="mono">Record</span></div>
       <div>
         <h2 class="rv">Where I've <span class="mk">shown up.</span></h2>
         <p class="lede rv">Short list. Growing.</p>
       </div>
     </div>
-    <div class="rec rv">
-      <article>
-        <span class="k">ALX<br>Competitor</span>
-        <div><h3>African Championship Hackathon</h3><p>DSA championship across ALX.</p></div>
-        <span class="lost"><span>lost it ...</span></span>
-      </article>
-      <article>
-        <span class="k">ALX × Kuriftu<br>Competitor</span>
-        <div><h3>Kuriftu-sponsored ALX Hackathon</h3><p>Built a product for Kuriftu Resorts.</p></div>
-        <button type="button" class="cert tape cert-a" data-src="assets/Certificates/cert-02.jpg" aria-label="Open certificate: Kuriftu-sponsored ALX Hackathon"><img src="assets/Certificates/cert-02.jpg" alt="Certificate, Kuriftu-sponsored ALX Hackathon" loading="lazy"></button>
-      </article>
-      <article>
-        <span class="k">CBE 3rd Annual<br>Cybersecurity Exhibition<br>Exhibitor</span>
-        <div><h3>Team HexC0re: Resilient Tap</h3><p>Anti-skimming POC for ATMs &amp; POS.</p></div>
+    <div class="board rv">
+      <article class="pin">
         <button type="button" class="cert tape cert-b" data-src="assets/Certificates/cert-03.jpg" aria-label="Open certificate: CBE 3rd Annual Cybersecurity Exhibition"><img src="assets/Certificates/cert-03.jpg" alt="Certificate, CBE 3rd Annual Cybersecurity Exhibition" loading="lazy"></button>
+        <span class="k">exhibitor</span>
+        <h3>Resilient Tap, with team HexC0re</h3>
+        <p>CBE 3rd Annual Cybersecurity Exhibition. An anti-skimming proof of concept for ATMs and card terminals.</p>
+      </article>
+      <article class="pin">
+        <button type="button" class="cert tape cert-a" data-src="assets/Certificates/cert-02.jpg" aria-label="Open certificate: Kuriftu-sponsored ALX Hackathon"><img src="assets/Certificates/cert-02.jpg" alt="Certificate, Kuriftu-sponsored ALX Hackathon" loading="lazy"></button>
+        <span class="k">competitor</span>
+        <h3>Kuriftu-sponsored ALX Hackathon</h3>
+        <p>Built a product for Kuriftu Resorts against the clock.</p>
+      </article>
+      <article class="pin">
+        <span class="lost"><span>lost it ...</span></span>
+        <span class="k">competitor</span>
+        <h3>African Championship Hackathon</h3>
+        <p>ALX data structures and algorithms championship.</p>
       </article>
     </div>
   </section>
 
   <section class="contact wrap" id="contact">
-    <div class="sh sh-tight"><div class="sh-n rv"><b>06</b><span class="mono">Contact</span></div></div>
+    <div class="sh sh-tight"><div class="sh-n rv"><b>05</b><span class="mono">Contact</span></div></div>
     <svg class="c-burst glyph rv" viewBox="0 0 100 100" aria-hidden="true"><use href="#g-burst"/></svg>
     <h2 class="rv">Want to build <span class="mk">or break</span> something together?</h2>
     <div class="c-row rv">
-      <a class="pill big" href="mailto:picasothedeal.com@gmail.com">↘ picasothedeal.com@gmail.com</a>
+      <a class="pill big" href="mailto:chat@tetstack.dev">↘ chat@tetstack.dev</a>
     </div>
     <div class="c-me rv" aria-hidden="true"><span class="it">say hi ✱</span><svg class="dd" viewBox="0 0 52 40"><path pathLength="1" d="M2 8 C18 2 36 10 44 30"/><path pathLength="1" d="M34 28 L45 32 L48 20"/></svg><i class="face"></i></div>
     <footer class="foot">
@@ -864,7 +888,7 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
       navLinks.forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-sec') === e.target.id); });
     });
   }, { rootMargin: '-40% 0px -55% 0px' });
-  ['work', 'kernel', 'writing', 'contact'].forEach(function (id) { var el = doc.getElementById(id); if (el) secObs.observe(el); });
+  ['work', 'writing', 'contact'].forEach(function (id) { var el = doc.getElementById(id); if (el) secObs.observe(el); });
 
   var themeBtn = $('#theme'), themeLbl = $('#theme-lbl');
   function applyTheme(light, save) {
@@ -909,13 +933,28 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
   })();
 
   var TOOLS = [
-    { cat: 'Languages', items: ['C', 'C++', 'C#', 'Assembly x86 / arm', 'Python', 'Go', 'Kotlin', 'Rust', 'TypeScript', 'JavaScript', 'Bash'] },
-    { cat: 'Offensive & research', items: ['Sliver C2', 'Nmap', 'Burp Suite', 'Metasploit', 'AFL++ fuzzing', 'Ghidra', 'IDA Pro', 'GDB / ptrace', 'Wireshark'] },
-    { cat: 'Frameworks & systems', items: ['React / Next.js', 'Node.js', 'FastAPI', 'Three.js / WebGL', 'PostgreSQL / SQLite', 'Arch / Debian', 'Docker', 'Git CI/CD pipelines', 'CMake / Make', 'Vim / VS Code'] }
+    { cat: 'Languages', note: 'What I write in, from kernel code to web apps.',
+      items: [['C',1],['C++',1],['Rust'],['Go'],['Python'],['Assembly (x86, ARM)'],['TypeScript'],['JavaScript',1],['Kotlin'],['C#'],['Bash']] },
+    { cat: 'Offensive & research', note: 'Recon, exploitation, reverse engineering and fuzzing.',
+      items: [['Nmap'],['Burp Suite'],['Metasploit'],['Sliver C2'],['Ghidra'],['IDA Pro'],['GDB'],['AFL++'],['libFuzzer',1],['Wireshark'],['YARA']] },
+    { cat: 'Low level', note: 'Where most of my security tools live.',
+      items: [['eBPF',1],['ptrace',1],['ELF',1],['OpenSSL',1],['OpenGL',1],['Arch Linux'],['Debian']] },
+    { cat: 'Web, cloud & build', note: 'How things get built, shipped and put online.',
+      items: [['CMake',1],['Make'],['Docker'],['Git CI/CD'],['Cloudflare Workers',1],['Three.js',1],['WebGL',1],['React'],['Next.js'],['Node.js'],['FastAPI'],['PostgreSQL'],['SQLite'],['Vim'],['VS Code']] }
   ];
   $('#tool-cols').innerHTML = TOOLS.map(function (t) {
-    return '<div><h3><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#g-spark" fill="currentColor"/></svg>' + esc(t.cat) + '</h3><ul>' + t.items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul></div>';
+    return '<div class="tcard tape"><h3><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#g-spark" fill="currentColor"/></svg>' + esc(t.cat) + '</h3><p>' + esc(t.note) + '</p><ul>' +
+      t.items.map(function (i) { return '<li class="chip' + (i[1] ? ' on' : '') + '">' + esc(i[0]) + '</li>'; }).join('') + '</ul></div>';
   }).join('');
+
+  (function () {
+    var chaos = $('#chaos-iframe'), btn = $('#chaos-play'), on = false;
+    if (!chaos) return;
+    function load() { if (on) return; on = true; chaos.src = chaos.getAttribute('data-src'); btn.hidden = true; }
+    function unload() { if (!on) return; on = false; chaos.src = 'about:blank'; btn.hidden = false; }
+    btn.addEventListener('click', load);
+    new IntersectionObserver(function (es) { if (es[0].isIntersecting) { if (!PHONE) load(); } else unload(); }, { rootMargin: '100px' }).observe(chaos);
+  })();
 
   (function loadLogs() {
     var st = $('#blog-telemetry-status'), list = $('#blog-telemetry-list');
@@ -923,85 +962,17 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
     function get(u) { return fetch(u + '/posts.json').then(function (r) { if (!r.ok) throw new Error('x'); return r.json(); }); }
     get(BASE).catch(function () { return get('https://engineering-logs.pages.dev'); }).then(function (d) {
       if (!Array.isArray(d) || !d.length) throw new Error('empty');
-      list.innerHTML = d.map(function (p) {
+      list.innerHTML = d.slice(0, 6).map(function (p) {
         var cat = String(p.category || '').split(',')[0].trim();
         return '<a class="post" href="' + BASE + '/post?id=' + encodeURIComponent(p.id) + '" target="_blank" rel="noopener noreferrer">' +
           '<span class="d">' + esc(p.date || '') + '</span>' +
-          '<span><b>' + esc(String(p.title || 'untitled').replace(/\*/g, '')) + '</b><small>' + esc(p.excerpt || '') + '</small></span>' +
-          (cat ? '<span class="c">' + esc(cat) + '</span>' : '<span></span>') + '</a>';
+          '<b>' + esc(String(p.title || 'untitled').replace(/\*/g, '')) + '</b><small>' + esc(p.excerpt || '') + '</small>' +
+          (cat ? '<span class="c">' + esc(cat) + '</span>' : '') + '</a>';
       }).join('');
       st.hidden = true; list.hidden = false;
-    }).catch(function () { st.innerHTML = 'Couldn’t load the feed. <a class="ul" href="' + BASE + '" target="_blank" rel="noopener noreferrer">Open the blog</a> instead.'; });
+    }).catch(function () { st.innerHTML = 'The feed didn\'t load. <a class="ul" href="' + BASE + '" target="_blank" rel="noopener noreferrer">Read the posts on the blog</a>.'; });
   })();
 
-  var V = { loading: false, initialized: false, term: null };
-  function loadScript(src) { return new Promise(function (res, rej) { var s = doc.createElement('script'); s.src = src; s.onload = res; s.onerror = function () { rej(new Error('failed to load ' + src)); }; doc.head.appendChild(s); }); }
-  function loadCss(href) { return new Promise(function (res) { var l = doc.createElement('link'); l.rel = 'stylesheet'; l.href = href; l.onload = res; l.onerror = res; doc.head.appendChild(l); }); }
-  function copyTerm(btn) {
-    if (!V.term) return;
-    var txt = V.term.getSelection();
-    if (!txt) { var buf = V.term.buffer.active, lines = []; for (var i = 0; i < buf.length; i++) { var l = buf.getLine(i); if (l) lines.push(l.translateToString(true)); } txt = lines.join('\n').replace(/\n+$/, ''); }
-    var done = function () { btn.textContent = 'copied'; setTimeout(function () { btn.textContent = 'copy'; }, 1200); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, done); else done();
-  }
-  async function bootV86() {
-    if (V.loading || V.initialized || PHONE) return;
-    V.loading = true;
-    var st = $('#v86-status'), say = function (m) { st.textContent = m; };
-    try {
-      say('loading terminal…');
-      await loadCss('assets/vendor/xterm.css');
-      await loadScript('assets/vendor/xterm.js');
-      await loadScript('assets/vendor/xterm-addon-fit.js');
-      say('loading emulator…');
-      await loadScript('v86_assets/libv86.js');
-      var Ctor = window.V86 || window.V86Starter; if (!Ctor) throw new Error('V86 constructor missing');
-      var screen = $('#v86-screen'); screen.innerHTML = '';
-      var term = new Terminal({ fontFamily: "'JetBrains Mono','SF Mono','Consolas',monospace", fontSize: 13, cursorBlink: true, scrollback: 5000, convertEol: true, allowTransparency: true,
-        theme: { background: 'rgba(0,0,0,0)', foreground: '#dedad0', cursor: '#efeadf', cursorAccent: '#0b0b0a', selectionBackground: 'rgba(239,234,223,0.28)', black: '#0b0b0a', white: '#efeadf', brightWhite: '#ffffff' } });
-      var fit = new FitAddon.FitAddon(); term.loadAddon(fit); term.open(screen); fit.fit(); V.term = term;
-
-      /* don't trap the page scroll: the wheel scrolls the page unless you've clicked into
-         the terminal, and even then it hands off at the top/bottom of the scrollback */
-      screen.addEventListener('wheel', function (e) {
-        var buf = term.buffer.active, focused = screen.contains(doc.activeElement);
-        var atTop = buf.viewportY <= 0, atBottom = buf.viewportY >= buf.baseY;
-        if (!focused || (e.deltaY < 0 && atTop) || (e.deltaY > 0 && atBottom)) {
-          e.preventDefault(); e.stopPropagation();
-          window.scrollBy({ top: e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1), left: 0 });
-        }
-      }, { capture: true, passive: false });
-      screen.addEventListener('keydown', function (e) { if (e.key === 'Escape' && doc.activeElement && doc.activeElement.blur) doc.activeElement.blur(); }, true);
-      var fi = $('#focus-indicator');
-      if (term.textarea) { term.textarea.addEventListener('focus', function () { fi.textContent = 'typing · esc to release'; }); term.textarea.addEventListener('blur', function () { fi.textContent = 'click to type'; }); }
-      say('booting linux 6.8…');
-      var emu = new Ctor({
-        wasm_path: 'v86_assets/v86.wasm', memory_size: 134217728, vga_memory_size: 2097152, screen_container: $('#v86-hidden-screen'),
-        disable_keyboard: true, disable_mouse: true, disable_speaker: true,
-        bios: { url: 'v86_assets/seabios.bin', async: true }, vga_bios: { url: 'v86_assets/vgabios.bin', async: true },
-        bzimage: { url: 'v86_assets/buildroot-bzimage68_latest.bin', async: true }, initrd: { url: 'v86_assets/initramfs.cpio.gz', async: true },
-        cmdline: 'console=ttyS0,115200 earlycon=uart8250,io,0x3f8,115200n8 earlyprintk=serial,ttyS0,115200 rdinit=/init acpi=off noapic', autostart: true
-      });
-      var pending = '', sched = false;
-      var flush = function () { sched = false; if (!pending) return; var s = pending; pending = ''; if (s.length > 24576) s = s.slice(-16384); term.write(s); };
-      emu.add_listener('serial0-output-byte', function (b) { var ch = String.fromCharCode(b); if (ch === '\r') return; pending += ch; if (pending.length > 49152) pending = pending.slice(-16384); if (!sched) { sched = true; requestAnimationFrame(flush); } });
-      term.onData(function (d) { for (var i = 0; i < d.length; i++) emu.serial0_send(d[i]); });
-      say('running · serial0 @ 115200'); V.initialized = true;
-      /* only pause/resume once the emulator has finished loading, or v86 throws */
-      var tv = true, ready = false, setRun = function () { if (!ready) return; try { var p = (tv && !doc.hidden) ? (!emu.is_running() && emu.run()) : (emu.is_running() && emu.stop()); if (p && p.catch) p.catch(function () {}); } catch (e) {} };
-      emu.add_listener('emulator-ready', function () { ready = true; setRun(); });
-      new IntersectionObserver(function (es) { tv = es[0].isIntersecting; setRun(); }, { rootMargin: '80px' }).observe($('#gh-terminal'));
-      doc.addEventListener('visibilitychange', setRun);
-      window.addEventListener('resize', function () { try { fit.fit(); } catch (e) {} });
-      setTimeout(function () { try { fit.fit(); } catch (e) {} }, 300);
-    } catch (err) { st.textContent = 'failed: ' + err.message + ' (serve over http)'; }
-    finally { V.loading = false; }
-  }
-  $('#boot-btn').addEventListener('click', bootV86);
-  $('#term-copy-btn').addEventListener('mousedown', function (e) { e.preventDefault(); });
-  $('#term-copy-btn').addEventListener('click', function (e) { e.preventDefault(); copyTerm(e.currentTarget); });
-  if (PHONE) { $('#term-boot span').textContent = 'Desktop only'; $('#v86-status').textContent = 'needs a desktop browser'; }
-  else new IntersectionObserver(function (es, ob) { if (es[0].isIntersecting) { setTimeout(bootV86, 500); ob.disconnect(); } }, { threshold: 0.3 }).observe($('#gh-terminal'));
 })();
 </script>
 </body>
