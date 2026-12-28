@@ -910,6 +910,7 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
 
   (function () {
     var grid = $('#cal-grid'), st = $('#cal-status'), leg = $('#cal-legend');
+    if (!grid || !st || !leg) return;
     leg.innerHTML = '<span>Less</span><i></i><i></i><i></i><i></i><i></i><span>More</span>';
     function show() { requestAnimationFrame(function () { grid.classList.add('in'); }); }
     function fallback() {
@@ -940,6 +941,22 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
       items: [['CMake'],['Make'],['Docker'],['Git CI/CD'],['Cloudflare Workers'],['Three.js'],['WebGL'],['React'],['Next.js'],['Node.js'],['FastAPI'],['PostgreSQL'],['SQLite'],['Vim'],['VS Code']] }
   ];
 
+  (function renderTools() {
+    var host = $('#tool-cols');
+    if (!host) return;
+    host.innerHTML = TOOLS.map(function (t) {
+      var chips = t.items.map(function (it) {
+        return '<li class="chip">' + esc(it[0]) + '</li>';
+      }).join('');
+      return '<article class="tcard">' +
+        '<h3><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#g-spark" fill="currentColor"/></svg>' +
+        esc(t.cat) + '</h3>' +
+        '<p>' + esc(t.note) + '</p>' +
+        '<ul>' + chips + '</ul>' +
+        '</article>';
+    }).join('');
+  })();
+
   (function () {
     var chaos = $('#chaos-iframe'), btn = $('#chaos-play'), on = false;
     if (!chaos) return;
@@ -950,30 +967,74 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
   })();
 
   (function loadLogs() {
-    var st = $('#blog-telemetry-status'), list = $('#blog-telemetry-list');
+    var st   = $('#blog-telemetry-status');
+    var list = $('#blog-telemetry-list');
     var BASE = 'https://logs.tetstack.dev';
-    function get(u) { return fetch(u + '/posts.json').then(function (r) { if (!r.ok) throw new Error('x'); return r.json(); }); }
-    get(BASE).catch(function () { return get('https://engineering-logs.pages.dev'); }).then(function (d) {
-      if (!Array.isArray(d) || !d.length) throw new Error('empty');
-      list.innerHTML = d.slice(0, 6).map(function (p) {
-        var cat = String(p.category || '').split(',')[0].trim();
-        return '<a class="post" href="' + BASE + '/post?id=' + encodeURIComponent(p.id) + '" target="_blank" rel="noopener noreferrer">' +
-          '<span class="d">' + esc(p.date || '') + '</span>' +
-          '<b>' + esc(String(p.title || 'untitled').replace(/\*/g, '')) + '</b><small>' + esc(p.excerpt || '') + '</small>' +
-          '<span class="ft">' + (cat ? '<span class="c">' + esc(cat) + '</span>' : '') +
-          '<span class="vw" data-id="' + esc(p.id) + '" hidden><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M1.5 8.2C5.2 2.6 18.6 2.2 22.5 7.8 18.8 13.6 5.4 13.9 1.5 8.2Z"/><circle cx="12" cy="8" r="2.7"/></svg><span class="vn"></span></span></span></a>';
-      }).join('');
-      st.hidden = true; list.hidden = false;
-      fetch(BASE + '/api/views').then(function (r) { return r.ok ? r.json() : null; }).then(function (v) {
-        if (!v) return;
-        list.querySelectorAll('.vw').forEach(function (el) {
-          var n = Number(v[el.getAttribute('data-id')] || 0);
-          el.querySelector('.vn').textContent = n.toLocaleString('en-US');
-          el.setAttribute('aria-label', n + (n === 1 ? ' view' : ' views'));
-          el.hidden = false;
-        });
-      }).catch(function () {});
-    }).catch(function () { st.innerHTML = 'The feed didn\'t load. <a class="ul" href="' + BASE + '" target="_blank" rel="noopener noreferrer">Read the posts on the blog</a>.'; });
+    var TIMEOUT = 8000;
+
+    st.textContent = 'Loading posts';
+
+    function fetchJSON(url) {
+      return new Promise(function (resolve, reject) {
+        var ctrl = window.AbortController ? new AbortController() : null;
+        var timer = setTimeout(function () {
+          if (ctrl) try { ctrl.abort(); } catch (e) {}
+          reject(new Error('timeout'));
+        }, TIMEOUT);
+        var opts = { cache: 'no-store' };
+        if (ctrl) opts.signal = ctrl.signal;
+
+        fetch(url, opts).then(function (r) {
+          clearTimeout(timer);
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.text();
+        }).then(function (txt) {
+          var t = txt.replace(/^\uFEFF/, '').trim();
+          if (t.charAt(0) !== '[' && t.charAt(0) !== '{') throw new Error('not-json');
+          try { resolve(JSON.parse(t)); }
+          catch (e) { reject(new Error('bad-json')); }
+        }).catch(function (e) { clearTimeout(timer); reject(e); });
+      });
+    }
+
+    fetchJSON(BASE + '/posts.json')
+      .then(function (d) {
+        if (!Array.isArray(d) || !d.length) throw new Error('empty');
+        list.innerHTML = d.slice(0, 6).map(function (p) {
+          var cat = String(p.category || '').split(',')[0].trim();
+          return '<a class="post" href="' + BASE + '/post?id=' + encodeURIComponent(p.id) +
+            '" target="_blank" rel="noopener noreferrer">' +
+            '<span class="d">' + esc(p.date || '') + '</span>' +
+            '<b>' + esc(String(p.title || 'untitled').replace(/\*/g, '')) + '</b>' +
+            '<small>' + esc(p.excerpt || '') + '</small>' +
+            '<span class="ft">' + (cat ? '<span class="c">' + esc(cat) + '</span>' : '') +
+            '<span class="vw" data-id="' + esc(p.id) + '" hidden>' +
+            '<svg viewBox="0 0 24 16" aria-hidden="true">' +
+            '<path d="M1.5 8.2C5.2 2.6 18.6 2.2 22.5 7.8 18.8 13.6 5.4 13.9 1.5 8.2Z"/>' +
+            '<circle cx="12" cy="8" r="2.7"/></svg><span class="vn"></span></span></span></a>';
+        }).join('');
+        st.hidden = true;
+        list.hidden = false;
+
+        fetchJSON(BASE + '/api/views').then(function (v) {
+          if (!v) return;
+          list.querySelectorAll('.vw').forEach(function (el) {
+            var n = Number(v[el.getAttribute('data-id')] || 0);
+            el.querySelector('.vn').textContent = n.toLocaleString('en-US');
+            el.setAttribute('aria-label', n + (n === 1 ? ' view' : ' views'));
+            el.hidden = false;
+          });
+        }).catch(function () {});
+      })
+      .catch(function () {
+        // nothing to show — be honest about it
+        list.innerHTML = '';
+        list.hidden = true;
+        st.hidden = false;
+        st.innerHTML = 'Posts didn\'t load. ' +
+          '<a class="ul" href="' + BASE + '" target="_blank" rel="noopener noreferrer">' +
+          'Open logs.tetstack.dev</a>.';
+      });
   })();
 
 })();
