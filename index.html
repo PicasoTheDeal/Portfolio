@@ -539,12 +539,6 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
           <figcaption><span class="it">beta</span><svg class="dd" viewBox="0 0 62 44" aria-hidden="true"><path pathLength="1" d="M4 6 C22 2 44 12 52 34"/><path pathLength="1" d="M42 30 L53 36 L58 24"/></svg></figcaption>
         </figure>
       </div>
-
-      <section class="cal rv" aria-labelledby="cal-title">
-        <div class="cal-head"><h2 class="it" id="cal-title">Commit log,</h2><a class="mono ul" href="https://github.com/PicasoTheDeal" target="_blank" rel="noopener noreferrer">github.com/PicasoTheDeal ↗</a></div>
-        <div class="cal-frame"><div class="cal-scroll"><div class="cal-grid" id="cal-grid"></div></div><div class="cal-legend" id="cal-legend"></div></div>
-        <p class="mono cal-status" id="cal-status">commits</p>
-      </section>
     </div>
   </section>
 
@@ -552,7 +546,7 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
     <div class="sh">
       <div class="sh-n rv"><b>01</b><span class="mono">Projects</span></div>
       <div>
-        <h2 class="rv">Things I built, <span class="mk">in plain words.</span></h2>
+        <h2 class="rv">Things I built</h2>
         <p class="lede rv">Every project shows the problem, what changes when my tool is running, and the details if you want them.</p>
       </div>
       <svg class="dd boil rv" viewBox="0 0 96 96" aria-hidden="true"><path pathLength="1" d="M10 70 C26 20 70 10 74 44 C77 70 40 70 46 46 C52 26 86 30 90 60"/><path pathLength="1" d="M80 54 L90 62 L94 48"/></svg>
@@ -687,7 +681,7 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
         </div>
       </article>
 
-      <h3 class="fun rv">live on the web</h3>
+      <h3 class="fun rv">Websites I have built</h3>
       <div class="shots">
         <article class="shot rv" id="threat-matrix">
           <a class="shot-img tape" href="https://threat.tetstack.dev" target="_blank" rel="noopener noreferrer" aria-label="Open Threat-Matrix"><img src="assets/previews/threat-matrix.jpg" alt="Threat-Matrix feed listing the newest CVEs with severity and age" width="792" height="495" loading="lazy"></a>
@@ -790,10 +784,9 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
     <div class="sh">
       <div class="sh-n rv"><b>02</b><span class="mono">Tools</span></div>
       <div>
-        <h2 class="rv">What I work with, <span class="mk">more or less daily.</span></h2>
+        <h2 class="rv">What I worked or work with<span class="mk">more or less daily.</span></h2>
       </div>
     </div>
-    <p class="tools-key rv"><span class="chip on">filled</span>means I used it in the projects above</p>
     <div class="cols rv" id="tool-cols"></div>
   </section>
 
@@ -937,19 +930,15 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
   })();
 
   var TOOLS = [
-    { cat: 'Languages', note: 'What I write in, from kernel code to web apps.',
-      items: [['C',1],['C++',1],['Rust'],['Go'],['Python'],['Assembly (x86, ARM)'],['TypeScript'],['JavaScript',1],['Kotlin'],['C#'],['Bash']] },
-    { cat: 'Offensive & research', note: 'Recon, exploitation, reverse engineering and fuzzing.',
-      items: [['Nmap'],['Burp Suite'],['Metasploit'],['Sliver C2'],['Ghidra'],['IDA Pro'],['GDB'],['AFL++'],['libFuzzer',1],['Wireshark'],['YARA']] },
+    { cat: 'Languages', note: 'Languages I have learned or used in actual projects.',
+      items: [['C'],['C++',],['Assembly (x86, ARM)'],['TypeScript'],['JavaScript'],['Kotlin'],['C#'],['Bash']] },
+    { cat: 'Offensive & research', note: 'Penetration Testing, reverse engineering and fuzzing.',
+      items: [['Nmap'],['Burp Suite'],['Metasploit'],['Sliver C2'],['Ghidra'],['AFL++'],['libFuzzer'],['Wireshark'],['YARA']] },
     { cat: 'Low level', note: 'Where most of my security tools live.',
-      items: [['eBPF',1],['ptrace',1],['ELF',1],['OpenSSL',1],['OpenGL',1],['Arch Linux'],['Debian']] },
+      items: [['eBPF'],['ptrace'],['ELF'],['OpenSSL'],['OpenGL'],['Arch Linux'],['Debian']] },
     { cat: 'Web, cloud & build', note: 'How things get built, shipped and put online.',
-      items: [['CMake',1],['Make'],['Docker'],['Git CI/CD'],['Cloudflare Workers',1],['Three.js',1],['WebGL',1],['React'],['Next.js'],['Node.js'],['FastAPI'],['PostgreSQL'],['SQLite'],['Vim'],['VS Code']] }
+      items: [['CMake'],['Make'],['Docker'],['Git CI/CD'],['Cloudflare Workers'],['Three.js'],['WebGL'],['React'],['Next.js'],['Node.js'],['FastAPI'],['PostgreSQL'],['SQLite'],['Vim'],['VS Code']] }
   ];
-  $('#tool-cols').innerHTML = TOOLS.map(function (t) {
-    return '<div class="tcard tape"><h3><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#g-spark" fill="currentColor"/></svg>' + esc(t.cat) + '</h3><p>' + esc(t.note) + '</p><ul>' +
-      t.items.map(function (i) { return '<li class="chip' + (i[1] ? ' on' : '') + '">' + esc(i[0]) + '</li>'; }).join('') + '</ul></div>';
-  }).join('');
 
   (function () {
     var chaos = $('#chaos-iframe'), btn = $('#chaos-play'), on = false;
