@@ -575,9 +575,9 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
               <li>An eBPF program sits on the <code>sys_enter_execve</code> tracepoint, so it fires every single time something tries to run.</li>
               <li>The file path is copied out with <code>bpf_probe_read_user_str</code>, which means a bad pointer can never crash the kernel.</li>
               <li>It reads the PID, the UID and the parent process by walking <code>task_struct</code> with CO-RE, so one build works across kernel versions.</li>
-              <li>The blocklist lives in a BPF hash map. The daemon can add or remove entries while everything keeps running.</li>
+              <li>The blocklist lives in a BPF hash map. The daemon fills it at startup.</li>
               <li>Anything on the list gets a <code>SIGKILL</code> straight from the kernel through <code>bpf_send_signal</code>.</li>
-              <li>Every event reaches the C++20 daemon through a ring buffer, with no copying in between.</li>
+              <li>Allowed launches reach the C++20 daemon through a ring buffer.</li>
             </ul></div>
           </details>
         </div>
@@ -607,10 +607,9 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
             <div class="guts tape"><ul>
               <li>It attaches to the app with <code>ptrace</code> and pauses it at every system call, the same way a debugger would.</li>
               <li>At each pause it reads <code>execve</code>, <code>mmap</code> and <code>mprotect</code>. That is how it catches libraries opened later with <code>dlopen</code> and memory that flips between writable and executable.</li>
-              <li>For apps inside Docker or Podman it reads files through <code>/proc/[pid]/root</code>, so it never has to step inside the container.</li>
-              <li>Hashing is SHA-256 with zero memory allocations along the way. Each thread keeps one OpenSSL context and reads files in 64 KiB chunks.</li>
+              <li>Hashing is SHA-256 through OpenSSL, reading files in 64 KiB chunks.</li>
               <li>The result is a CycloneDX 1.5 JSON file that any SBOM tool can open.</li>
-              <li>CodeQL and Trivy scan every push, and debug builds run under ASan and UBSan.</li>
+              <li>CodeQL and Trivy scan every push to main.</li>
             </ul></div>
           </details>
         </div>
@@ -659,7 +658,7 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
           <div class="vs">
             <div class="before"><span class="tag">without it</span><p>An exploit takes over a running program and makes it run code it was never supposed to. Nothing notices.</p></div>
             <svg class="dd vs-arrow" viewBox="0 0 90 40" aria-hidden="true"><path pathLength="1" d="M4 26 C24 8 52 34 80 18"/><path pathLength="1" d="M69 9 L81 18 L71 29"/></svg>
-            <div class="after"><span class="tag">with it</span><p>ZeroShadow follows the program one instruction at a time and flags it the second it runs code from the wrong place. Malware that tries to blind it gets its trick undone.</p></div>
+            <div class="after"><span class="tag">with it</span><p>ZeroShadow follows the program one instruction at a time and flags it the second it runs code from the wrong place.</p></div>
           </div>
           <div class="case-foot">
             <ul class="stack"><li>C++17</li><li>ptrace</li><li>ELF</li><li>x86-64</li></ul>
@@ -670,12 +669,10 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
           </div>
           <details class="nerd"><summary>details</summary>
             <div class="guts tape"><ul>
-              <li>It runs the target one instruction at a time with <code>PTRACE_SINGLESTEP</code>, on every thread.</li>
+              <li>It runs the target one instruction at a time with <code>PTRACE_SINGLESTEP</code>.</li>
               <li>After each step it checks the instruction pointer against the regions in <code>/proc/[pid]/maps</code> that are allowed to hold code.</li>
-              <li>It keeps an eye on <code>mmap</code> and <code>mprotect</code> too, so that map stays right when the program changes its own memory.</li>
-              <li>New threads and child processes get caught before they run their first instruction.</li>
-              <li>Malware sometimes calls <code>rt_sigprocmask</code> to hide from debuggers. ZeroShadow rewrites that request in memory with <code>process_vm_readv</code> and <code>process_vm_writev</code>, so the trick does nothing.</li>
-              <li>You can attach it to something already running or start a program under it from the very beginning.</li>
+              <li>New threads get caught before they run their first instruction.</li>
+              <li>You attach it to a program that is already running.</li>
             </ul></div>
           </details>
         </div>
