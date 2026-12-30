@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="Tetstack — Kirubel. Security researcher and software engineer in Addis Ababa. Security tools, research notes and live projects.">
+<meta name="description" content="Tetstack — Kirubel. First-year Computer Science student in Addis Ababa. Security tools, research notes and live projects.">
 <meta name="theme-color" content="#111111">
 <meta property="og:title" content="Tetstack — Kirubel">
-<meta property="og:description" content="Security researcher and software engineer. I break things to learn them.">
+<meta property="og:description" content="First-year Computer Science student building security tools. I break things to learn them.">
 <meta property="og:url" content="https://tetstack.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tetstack">
@@ -16,7 +16,7 @@
 <meta property="og:image:alt" content="Kirubel's self-portrait doodle: I break things to learn them.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Tetstack — Kirubel">
-<meta name="twitter:description" content="Security researcher and software engineer. I break things to learn them.">
+<meta name="twitter:description" content="First-year Computer Science student building security tools. I break things to learn them.">
 <meta name="twitter:image" content="https://tetstack.dev/assets/og.jpg?v=3">
 <link rel="canonical" href="https://tetstack.dev/">
 <title>Tetstack — Kirubel</title>
@@ -477,7 +477,7 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
 
   <!-- 00 · cover -->
   <section class="hero wrap" aria-labelledby="cover-title">
-    <h1 id="cover-title" class="sr">Kirubel, Tetstack: security researcher and software engineer. Portfolio.</h1>
+    <h1 id="cover-title" class="sr">Kirubel, Tetstack: first-year Computer Science student building security tools. Portfolio.</h1>
     <div class="cover-top">
       <div class="ct-l"><p class="it">Security / Research<br>Systems / Design</p><span class="mono">ING:@tetstack</span></div>
       <div class="pageno"><i class="sig sig-mark" role="img" aria-label="Kirubel's signature"></i><span class="mono">00</span></div>
@@ -523,7 +523,7 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
           <div class="me"><i class="face" role="img" aria-label="Line drawing of Kirubel"></i></div>
         </div>
         <div class="rv">
-          <p><b>Security researcher &amp; software engineer.</b> I break things to learn them.</p>
+          <p><b>First-year Computer Science student building security tools.</b> I break things to learn them.</p>
         </div>
         <div class="rv">
           <p>Based in <b>Addis Ababa</b>. Open to remote work.</p>
@@ -560,7 +560,7 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
           <div><h3>K-Sentinel</h3><span class="sub">a bouncer living inside the Linux kernel</span></div>
         </header>
         <div class="case-body">
-          <p class="gist">Stops bad programs before they even start.</p>
+          <p class="gist">Kills blocklisted programs as they launch. A proof of concept.</p>
           <div class="vs">
             <div class="before"><span class="tag">without it</span><p>Someone breaks into a Linux server and launches a reverse shell. It just runs, and now they control the machine.</p></div>
             <svg class="dd vs-arrow" viewBox="0 0 90 40" aria-hidden="true"><path pathLength="1" d="M4 26 C24 8 52 34 80 18"/><path pathLength="1" d="M69 9 L81 18 L71 29"/></svg>
@@ -594,7 +594,7 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
           <div class="vs">
             <div class="before"><span class="tag">without it</span><p>Most SBOM tools only scan files before the app runs, so libraries that load later never make the list. The ones that do watch at runtime inject code into the app, which can slow it down or crash it.</p></div>
             <svg class="dd vs-arrow" viewBox="0 0 90 40" aria-hidden="true"><path pathLength="1" d="M4 26 C24 8 52 34 80 18"/><path pathLength="1" d="M69 9 L81 18 L71 29"/></svg>
-            <div class="after"><span class="tag">with it</span><p>dSBOM watches the app from the outside and writes down every library it really loads, each with a SHA-256 fingerprint. The app itself is never touched.</p></div>
+            <div class="after"><span class="tag">with it</span><p>dSBOM watches the app from the outside and writes down every library it really loads, each with a SHA-256 fingerprint. No code is injected into the app.</p></div>
           </div>
           <div class="case-foot">
             <ul class="stack"><li>C++20</li><li>ptrace</li><li>OpenSSL</li><li>CycloneDX</li></ul>
@@ -608,7 +608,7 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
               <li>It attaches to the app with <code>ptrace</code> and pauses it at every system call, the same way a debugger would.</li>
               <li>At each pause it reads <code>execve</code>, <code>mmap</code> and <code>mprotect</code>. That is how it catches libraries opened later with <code>dlopen</code> and memory that flips between writable and executable.</li>
               <li>Hashing is SHA-256 through OpenSSL, reading files in 64 KiB chunks.</li>
-              <li>The result is a CycloneDX 1.5 JSON file that any SBOM tool can open.</li>
+              <li>The result is a CycloneDX 1.5 style JSON file. It has not been checked against the official schema yet.</li>
               <li>CodeQL and Trivy scan every push to main.</li>
             </ul></div>
           </details>
@@ -654,7 +654,7 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
           <div><h3>ZeroShadow</h3><span class="sub">a watchdog for hijacked programs</span></div>
         </header>
         <div class="case-body">
-          <p class="gist">Catches a program the moment it gets hijacked.</p>
+          <p class="gist">Flags a program that runs code from memory it should not. An early experiment.</p>
           <div class="vs">
             <div class="before"><span class="tag">without it</span><p>An exploit takes over a running program and makes it run code it was never supposed to. Nothing notices.</p></div>
             <svg class="dd vs-arrow" viewBox="0 0 90 40" aria-hidden="true"><path pathLength="1" d="M4 26 C24 8 52 34 80 18"/><path pathLength="1" d="M69 9 L81 18 L71 29"/></svg>
@@ -814,7 +814,7 @@ a.pill:hover{background:var(--fg);color:var(--bg);transform:rotate(-1.5deg)}
       <article class="pin">
         <button type="button" class="cert tape cert-b" data-src="assets/Certificates/cert-03.jpg" aria-label="Open certificate: CBE 3rd Annual Cybersecurity Exhibition"><img src="assets/Certificates/cert-03.jpg" alt="Certificate, CBE 3rd Annual Cybersecurity Exhibition" loading="lazy"></button>
         <span class="k">exhibitor</span>
-        <h3>Resilient Tap, with team HexC0re</h3>
+        <h3>Resilient Tap, with team Hexc0re</h3>
         <p>CBE 3rd Annual Cybersecurity Exhibition. An anti-skimming proof of concept for ATMs and card terminals.</p>
       </article>
       <article class="pin">
